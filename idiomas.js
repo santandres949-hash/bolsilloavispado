@@ -437,6 +437,8 @@ window.BA_IDIOMAS={
   "Puedes usar esta página gratis y compartirla. Las herramientas te orientan, pero no garantizan un resultado: el revisor se puede equivocar, y nadie puede prometerte cuántos puntos va a subir tu crédito.": "You can use this page for free and share it. The tools guide you, but they don't guarantee a result: the checker can be wrong, and nobody can promise how many points your credit will go up.",
   "Tú decides qué haces con la información y qué mandas. Si te demandaron o te robaron la identidad, busca un abogado o la ayuda oficial.": "You decide what to do with the information and what you send. If you were sued or your identity was stolen, look for a lawyer or official help.",
   "Los enlaces a otras páginas están para ayudarte. No controlamos lo que publican ni cómo usan tus datos.": "Links to other sites are there to help you. We don't control what they publish or how they use your data.",
+  "¿Te llegó un mensaje de que debes un peaje?": "Got a text saying you owe a toll?",
+  "Mira cómo saber si es estafa": "See how to tell if it’s a scam (in Spanish)",
   "#pasos": "{a} of {b} steps",
   "#saldo": "To get below 30%, your balance must be under {a}.",
   "#titulo": "Bolsillo Avispado | Scams and credit, explained clearly"
@@ -878,6 +880,8 @@ window.BA_IDIOMAS={
   "Puedes usar esta página gratis y compartirla. Las herramientas te orientan, pero no garantizan un resultado: el revisor se puede equivocar, y nadie puede prometerte cuántos puntos va a subir tu crédito.": "Você pode usar esta página de graça e compartilhá-la. As ferramentas orientam, mas não garantem um resultado: o verificador pode errar, e ninguém pode prometer quantos pontos seu crédito vai subir.",
   "Tú decides qué haces con la información y qué mandas. Si te demandaron o te robaron la identidad, busca un abogado o la ayuda oficial.": "Você decide o que fazer com a informação e o que envia. Se foi processado ou roubaram sua identidade, procure um advogado ou a ajuda oficial.",
   "Los enlaces a otras páginas están para ayudarte. No controlamos lo que publican ni cómo usan tus datos.": "Os links para outros sites estão aqui para ajudar. Não controlamos o que eles publicam nem como usam seus dados.",
+  "¿Te llegó un mensaje de que debes un peaje?": "Recebeu uma mensagem dizendo que deve um pedágio?",
+  "Mira cómo saber si es estafa": "Veja como saber se é golpe (em espanhol)",
   "#pasos": "{a} de {b} passos",
   "#saldo": "Para ficar abaixo de 30%, seu saldo deve ser menor que {a}.",
   "#titulo": "Bolsillo Avispado | Golpes e crédito, explicado claro"
@@ -1319,6 +1323,8 @@ window.BA_IDIOMAS={
   "Puedes usar esta página gratis y compartirla. Las herramientas te orientan, pero no garantizan un resultado: el revisor se puede equivocar, y nadie puede prometerte cuántos puntos va a subir tu crédito.": "Vous pouvez utiliser cette page gratuitement et la partager. Les outils vous guident, mais ne garantissent pas un résultat : le vérificateur peut se tromper, et personne ne peut vous promettre de combien de points votre crédit va monter.",
   "Tú decides qué haces con la información y qué mandas. Si te demandaron o te robaron la identidad, busca un abogado o la ayuda oficial.": "C'est vous qui décidez quoi faire de ces informations et quoi envoyer. Si on vous poursuit en justice ou si on a volé votre identité, cherchez un avocat ou l'aide officielle.",
   "Los enlaces a otras páginas están para ayudarte. No controlamos lo que publican ni cómo usan tus datos.": "Les liens vers d'autres sites sont là pour vous aider. Nous ne contrôlons ni ce qu'ils publient ni l'usage qu'ils font de vos données.",
+  "¿Te llegó un mensaje de que debes un peaje?": "Un message dit que vous devez un péage ?",
+  "Mira cómo saber si es estafa": "Voyez comment savoir si c’est une arnaque (en espagnol)",
   "#pasos": "Étapes : {a} sur {b}",
   "#saldo": "Pour passer sous 30 %, votre solde doit être inférieur à {a}.",
   "#titulo": "Bolsillo Avispado | Arnaques et crédit, expliqués clairement"
