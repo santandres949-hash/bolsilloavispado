@@ -427,6 +427,7 @@ window.BA_IDIOMAS={
   "Cuelgo y lo llamo a su número de siempre": "Hang up and call him at his usual number",
   "La voz ya no prueba quién llama. Llama tú al número que conoces o a otro familiar.": "A voice no longer proves who is calling. Call the number you know yourself, or another relative.",
   "Emergencias familiares falsas, FTC (en inglés)": "Fake family emergencies, FTC",
+  "Contamos las visitas con Umami, sin cookies: qué página se abre, desde qué red o sitio llegas, el país y el tipo de aparato. No recibe lo que escribes en las herramientas.": "We count visits with Umami, without cookies: which page is opened, which network or site you come from, the country and the type of device. It doesn't receive what you type in the tools.",
   "#pasos": "{a} of {b} steps",
   "#saldo": "To get below 30%, your balance must be under {a}.",
   "#titulo": "Bolsillo Avispado | Scams and credit, explained clearly"
@@ -858,6 +859,7 @@ window.BA_IDIOMAS={
   "Cuelgo y lo llamo a su número de siempre": "Desligo e ligo para o número dele de sempre",
   "La voz ya no prueba quién llama. Llama tú al número que conoces o a otro familiar.": "A voz já não prova quem liga. Ligue você para o número que conhece ou para outro parente.",
   "Emergencias familiares falsas, FTC (en inglés)": "Emergências familiares falsas, FTC (em inglês)",
+  "Contamos las visitas con Umami, sin cookies: qué página se abre, desde qué red o sitio llegas, el país y el tipo de aparato. No recibe lo que escribes en las herramientas.": "Contamos as visitas com o Umami, sem cookies: qual página é aberta, de qual rede ou site você chega, o país e o tipo de aparelho. Ele não recebe o que você escreve nas ferramentas.",
   "#pasos": "{a} de {b} passos",
   "#saldo": "Para ficar abaixo de 30%, seu saldo deve ser menor que {a}.",
   "#titulo": "Bolsillo Avispado | Golpes e crédito, explicado claro"
@@ -1289,6 +1291,7 @@ window.BA_IDIOMAS={
   "Cuelgo y lo llamo a su número de siempre": "Je raccroche et je l'appelle à son numéro habituel",
   "La voz ya no prueba quién llama. Llama tú al número que conoces o a otro familiar.": "La voix ne prouve plus qui appelle. Appelez vous-même le numéro que vous connaissez ou un autre proche.",
   "Emergencias familiares falsas, FTC (en inglés)": "Fausses urgences familiales, FTC (en anglais)",
+  "Contamos las visitas con Umami, sin cookies: qué página se abre, desde qué red o sitio llegas, el país y el tipo de aparato. No recibe lo que escribes en las herramientas.": "Nous comptons les visites avec Umami, sans cookies : la page ouverte, le réseau ou le site d'où vous venez, le pays et le type d'appareil. Il ne reçoit pas ce que vous écrivez dans les outils.",
   "#pasos": "Étapes : {a} sur {b}",
   "#saldo": "Pour passer sous 30 %, votre solde doit être inférieur à {a}.",
   "#titulo": "Bolsillo Avispado | Arnaques et crédit, expliqués clairement"
