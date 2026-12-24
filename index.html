@@ -329,7 +329,7 @@ header nav a,header .marca{white-space:nowrap}@media(max-width:480px){header .ma
 <p><b>¿Viste un error?</b> Escríbenos por <a href="https://www.instagram.com/bolsilloavispado/">Instagram</a> y lo corregimos.</p>
 <h3 id="privacidad">Privacidad</h3>
 <p>El revisor, la guía, la calculadora y la carta funcionan en tu propio navegador: lo que escribes ahí no nos llega. Tus marcas de la guía se quedan en tu aparato.</p>
-<p>Si te apuntas a los avisos, tu correo se usa solo para mandártelos. Lo guarda el servicio que usamos para enviarlos, no lo vendemos y cada correo trae cómo darte de baja.</p>
+<p>Si te apuntas a los avisos, tu correo se usa solo para mandártelos. Lo guarda Kit, el servicio que usamos para enviarlos. No lo vendemos y cada correo trae cómo darte de baja.</p>
 <p>La página está alojada en GitHub y usa letras de Google. Esos servicios reciben datos técnicos, como tu dirección IP.</p><p>Contamos las visitas con Umami, sin cookies: qué página se abre, desde qué red o sitio llegas, el país y el tipo de aparato. No recibe lo que escribes en las herramientas.</p></div>
 </div></section>
 
@@ -528,10 +528,20 @@ document.addEventListener('click',e=>{if(!e.target.closest('header'))abrir(false
 
 // LISTA DE CORREOS. Pega en url la dirección "action" del formulario de tu servicio de correos
 // y en campo el nombre que ese formulario le da al correo. Con url vacía no se muestra el formulario.
-const LISTA={url:'',campo:'EMAIL'};
 const muestra=document.documentElement.dataset.muestra==='1',lista=$('lista');
+const LISTA={url:muestra?'':'https://app.kit.com/forms/10380125/subscriptions',campo:'email_address'};
 if(LISTA.url||muestra){lista.hidden=false;$('sinlista').hidden=true;$('correo').name=LISTA.campo;if(LISTA.url)lista.action=LISTA.url}
-lista.addEventListener('submit',e=>{if(LISTA.url)return;e.preventDefault();$('estado').textContent='Esto es una vista previa: el formulario todavía no guarda correos.'});
+const dice=t=>{$('estado').textContent=t};
+lista.addEventListener('submit',async e=>{e.preventDefault();
+if(!LISTA.url){dice('Esto es una vista previa: el formulario todavía no guarda correos.');return}
+const bt=$('apuntar');if(bt.disabled)return;bt.disabled=true;dice('Un momento…');
+let d;try{const x=await fetch(LISTA.url,{method:'POST',headers:{Accept:'application/json'},body:new FormData(lista)});d=await x.json()}
+catch(_){bt.disabled=false;dice('');lista.submit();return}
+bt.disabled=false;
+if(d.status==='success'){lista.reset();dice('¡Casi listo! Abre tu correo y toca el botón para confirmar. Si no lo ves, mira en correo no deseado.')}
+else if(d.status==='quarantined'&&/^https:\/\/([a-z0-9-]+\.)*(kit|convertkit)\.com\//.test(d.url||''))location.href=d.url;
+else dice('No se pudo guardar. Revisa que el correo esté bien escrito y prueba otra vez.')});
+if(new URLSearchParams(location.search).get('correo')==='confirmado'){lista.hidden=true;$('sinlista').hidden=false;$('sinlista').firstElementChild.firstElementChild.textContent='¡Listo! Tu correo quedó confirmado. Mientras llega el próximo aviso, síguenos:';addEventListener('load',()=>$('avisos').scrollIntoView())}
 }</script>
 
 </body></html>
