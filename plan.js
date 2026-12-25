@@ -22,7 +22,8 @@ fuentes:['Fuentes oficiales','fuentes.html','Los sitios del gobierno que usamos.
 academia:['Academia','./#academia','Siete lecciones cortas, en orden.','Ir a la Academia'],
 historial:['Cómo empezar sin historial','./#caso-7','Primeros pasos para construir crédito.','Ver cómo empezar'],
 deudas:['Bola de nieve o interés más alto','./#articulos','Las dos formas de escoger qué deuda pagar primero.','Ver las dos formas'],
-revisor:['Revisar un mensaje','./#revisar','Mira si un mensaje tiene señales de estafa.','Revisar el mensaje']};
+revisor:['Revisar un mensaje','./#revisar','Mira si un mensaje tiene señales de estafa.','Revisar el mensaje'],
+temas:['Guías por tema','./#temas','Una página corta para cada duda, con pasos y fuentes oficiales.','Ver las guías']};
 
 const PREG=[
 ['caso','¿Qué quieres resolver primero?',[['error','Encontré un error en mi reporte.'],['desconocida','Hay una cuenta que no reconozco.'],['tarjetas','Mis tarjetas están muy llenas.'],['atrasos','Tengo pagos atrasados.'],['cobrador','Me está llamando un cobrador.'],['historial','No tengo historial de crédito.'],['deudas','Quiero organizar mis deudas.'],['nose','No sé cuál es mi problema.']]],
@@ -66,7 +67,7 @@ h:['guia','deudas'],e:['No dejes de pagar unas deudas para pagar otra.','Ten cui
 nose:{t:'Saber dónde estás parado',x:'Todavía no hace falta que sepas cuál es tu problema. Empieza por ver tus reportes: ahí se nota qué está bien y qué necesita atención.',
 a:['Pide tus tres reportes de crédito. Son gratis.','Revisa tu nombre, tus cuentas, los saldos y las fechas de atraso.','Marca lo que no conozcas y lo que esté mal.'],
 d:['Con lo que encuentres, vuelve y haz otra vez estas preguntas.','Sigue la Academia desde la primera lección.'],
-h:['reporte','leer','academia','guia'],e:['No pagues por ver tus reportes: hay una forma gratis y oficial.',PROMESA],b:'reporte'}};
+h:['reporte','leer','academia','guia','temas'],e:['No pagues por ver tus reportes: hay una forma gratis y oficial.',PROMESA],b:'reporte'}};
 // Lo que la persona dijo que quiere hacer primero (pregunta 6)
 const QUERIA={revisar:'También querías revisar tus reportes: aprende qué buscar en ellos.',disputar:'Querías disputar un error: hazlo solo cuando tengas claro qué dato está mal.',saldo:'También querías bajar el saldo de una tarjeta: calcula cuánto usas.',deudas:'También querías organizar tus deudas: escoge cuál pagar primero.',proteger:'También querías protegerte contra el robo de identidad: congela tu crédito gratis.',aprender:'También querías aprender desde el principio: empieza por la primera lección.'};
 const META={revisar:'reporte',disputar:'disputar',saldo:'calc',deudas:'deudas',proteger:'congelar',aprender:'academia'};
@@ -107,7 +108,9 @@ const despues=[...urg,...a.slice(3),...(luego.length?[fin[0],luego[0],...fin.sli
 x.forEach(p=>{if(despues.includes(p[1])&&!h.includes(p[2]))h.push(p[2])});
 if(!h.includes(b))h.unshift(b);
 if(caso==='deudas'&&r.limite==='si'&&!h.includes('calc'))h.push('calc');
-return{caso,nota,t:c.t,x:c.x,primero,despues,h:h.slice(0,6),e,b}}
+// Quien todavía no vio su reporte siempre recibe el enlace oficial
+if(!visto&&!h.includes('reporte'))h.splice(1,0,'reporte');
+return{caso,nota,t:c.t,x:c.x,primero,despues,h:h.slice(0,7),e,b}}
 if(typeof module!=='undefined'){module.exports={plan,PREG,H,C};return}
 
 const $=i=>document.getElementById(i),nodo=(t,x,c)=>{const n=document.createElement(t);if(x)n.textContent=x;if(c)n.className=c;return n};
@@ -137,18 +140,18 @@ $('p-titulo').textContent=p.t;$('p-texto').textContent=p.x;$('p-nota').textConte
 lista('p-primero',p.primero);lista('p-despues',p.despues);lista('p-evita',p.e);
 $('p-tools').replaceChildren(...p.h.map(k=>{const a=enlace(k,'','');a.dataset.url=new URL(H[k][1],D).href.replace(/^https:\/\/(www\.)?/,'');a.replaceChildren(nodo('b',H[k][0]),nodo('span',H[k][2]));return a}));
 $('p-boton').replaceChildren(enlace(p.b,'btn',H[p.b][3]));
-$('p-estado').textContent='';$('confirma').hidden=true;$('p-guardar').textContent=lee(loc,'ba-plan')?'Actualizar mi plan guardado':'Guardar mi plan en este dispositivo';$('p-borrar').hidden=!lee(loc,'ba-plan');
+$('p-estado').textContent='';$('confirma').hidden=true;$('p-guardar').textContent=lee(loc,'ba-plan')?'Actualizar mi plan guardado':'Guardar mi plan en este dispositivo';
 quiz.hidden=true;res.hidden=false;avisa();if(foco){res.scrollIntoView();$('p-h').focus({preventScroll:true})}}
 const tr=x=>window.BAtr?BAtr(x):x;
 const texto=p=>[tr('MI PLAN PARA MEJORAR EL CRÉDITO'),'',tr('Mi prioridad:')+' '+tr(p.t),tr(p.x),...(p.nota?[tr(p.nota)]:[]),'',tr('Haz esto primero:'),...p.primero.map((x,j)=>(j+1)+'. '+tr(x)),'',tr('Después haz esto:'),...p.despues.map((x,j)=>(j+1)+'. '+tr(x)),'',tr('Herramientas:'),...p.h.map(k=>'- '+tr(H[k][0])+': '+new URL(document.documentElement.lang!=='es'&&k==='robo'?'https://www.identitytheft.gov':H[k][1],D).href),'',tr('Evita estos errores:'),...p.e.map(x=>'- '+tr(x)),'',tr('Información educativa, no es asesoría legal ni financiera. No garantiza un aumento del puntaje.'),tr('Hecho en')+' '+D+'mi-plan-de-credito.html'].join('\n');
 $('p-copiar').onclick=async()=>{const ok=await BAcopia(texto(actual));if(ok)ev('copiar_plan_credito');$('p-estado').textContent=ok?'Plan copiado. Pégalo en tus notas. Si lo mandas por mensaje, quien lo reciba verá tu plan.':'No se pudo copiar. Usa el botón de imprimir.'};
 $('p-imprimir').onclick=()=>print();
-$('p-guardar').onclick=()=>{const ok=pon(loc,'ba-plan',r);$('p-estado').textContent=ok?'Plan guardado. Vuelve a esta página en este dispositivo para verlo.':'Tu navegador no dejó guardarlo. Cópialo o imprímelo.';if(ok){$('p-borrar').hidden=false;$('guardado').hidden=true}};
+$('p-guardar').onclick=()=>{const ok=pon(loc,'ba-plan',r);$('p-estado').textContent=ok?'Plan guardado. Vuelve a esta página en este dispositivo para verlo.':'Tu navegador no dejó guardarlo. Cópialo o imprímelo.';if(ok)$('guardado').hidden=true};
 // Confirmación dentro de la página, sin ventanas emergentes. Sirve para los dos botones de borrar.
 const confirma=(tras,hecho)=>{const c=$('confirma');tras.after(c);c.hidden=false;$('confirma-no').focus();
 $('confirma-no').onclick=()=>{c.hidden=true;tras.querySelector('.borra').focus()};
-$('confirma-si').onclick=()=>{pon(loc,'ba-plan',null);c.hidden=true;$('guardado').hidden=true;$('p-borrar').hidden=true;$('p-guardar').textContent='Guardar mi plan en este dispositivo';hecho()}};
-$('p-borrar').onclick=()=>confirma($('p-acciones'),()=>{$('p-estado').textContent='Tu plan guardado se borró de este dispositivo.';$('p-guardar').focus()});
+$('confirma-si').onclick=()=>{pon(loc,'ba-plan',null);c.hidden=true;$('guardado').hidden=true;$('p-guardar').textContent='Guardar mi plan en este dispositivo';hecho()}};
+$('p-borrar').onclick=()=>{if(!lee(loc,'ba-plan')){$('confirma').hidden=true;$('p-estado').textContent='No hay ningún plan guardado en este dispositivo.';return}confirma($('p-acciones'),()=>{$('p-estado').textContent='Tu plan guardado se borró de este dispositivo.';$('p-guardar').focus()})};
 $('ver-guardado').onclick=()=>{r=lee(loc,'ba-plan');pon(ses,'ba-plan',r);muestra(true)};
 $('borrar-guardado').onclick=()=>confirma($('guardado-acc'),()=>caja.querySelector('legend').focus());
 // Lo usa plan-voz.js

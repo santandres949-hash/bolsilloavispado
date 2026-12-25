@@ -19,7 +19,14 @@ else for(const [r,n] of REDES)if(r.test(a.hostname))ev(n)});
 // FECHA DE REVISIÓN. Un solo lugar para todas las guías. Se cambia SOLO cuando de verdad se revisó el contenido
 // contra sus fuentes: Google pide no poner fechas nuevas si el contenido no cambió. La escribe en el idioma de la página.
 const REVISADO='2026-12-24';
-const fechas=()=>{const l=document.documentElement.lang,f=new Date(REVISADO+'T12:00:00').toLocaleDateString({es:'es-US',en:'en-US',pt:'pt-BR',fr:'fr-FR'}[l]||'es-US',{day:'numeric',month:'long',year:'numeric'}),x=({en:'Reviewed ',pt:'Revisado em ',fr:'Vérifié le '}[l]||'Revisado el ')+f;document.querySelectorAll('.rev').forEach(n=>{if(n.textContent!==x)n.textContent=x})};
+// Una página revisada otro día lleva su propia fecha: <span class="rev" data-rev="AAAA-MM-DD">.
+// "Página actualizada" es otra cosa: la pone sola el sitio con el día en que se publicó esa versión, en hora de Nueva York.
+const IDI={es:['es-US','Revisado el ','Página actualizada el '],en:['en-US','Reviewed ','Page updated '],pt:['pt-BR','Revisado em ','Página atualizada em '],fr:['fr-FR','Vérifié le ','Page mise à jour le ']};
+const publicada=new Date(document.lastModified),hayFecha=publicada<Date.now()-60000; // sin ese dato el navegador da la hora actual: entonces no se muestra
+document.querySelectorAll('.rev').forEach(n=>{const a=document.createElement('span');a.className='act';n.after(a)});
+const fechas=()=>{const [loc,rev,act]=IDI[document.documentElement.lang]||IDI.es,en=(d,z)=>d.toLocaleDateString(loc,{day:'numeric',month:'long',year:'numeric',timeZone:z}),pon=(n,x)=>{if(n.textContent!==x)n.textContent=x};
+document.querySelectorAll('.rev').forEach(n=>pon(n,rev+en(new Date((n.dataset.rev||REVISADO)+'T12:00:00Z'),'UTC')));
+document.querySelectorAll('.act').forEach(n=>pon(n,hayFecha?(n.previousElementSibling?.matches('.rev')?' · ':' ')+act+en(publicada,'America/New_York')+(n.dataset.fin||''):''))};
 fechas();new MutationObserver(fechas).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 
 // COMPARTIR. Cada <div class="comparte" data-t="texto" data-u="dirección"> recibe sus tres botones.
