@@ -248,3 +248,4 @@ footer .enl{display:flex;flex-wrap:wrap;gap:4px 18px}footer .enl a{min-height:44
 #pasos .acc a:not(.btn){display:inline-flex;align-items:center;min-height:44px}
 .rapidos{margin-top:22px}#org+#org-estado{margin-top:14px;font-weight:700}#org-listo[hidden]{display:none!important}#viene .hoja{align-content:start}#viene .hoja .btn{justify-self:start}
 @media(min-width:1001px) and (max-width:1200px){header nav a{font-size:15px}.g>a{padding-inline:8px}header .in{gap:12px}}
+.promo{background:linear-gradient(120deg,#2a1c50,#3a1d86);border:1px solid #a77bff80;border-radius:28px;padding:clamp(24px,4vw,44px);display:grid;gap:14px;justify-items:start}.promo p{max-width:640px;font-size:19px}.ques{font-weight:600}

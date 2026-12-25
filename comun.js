@@ -1,5 +1,7 @@
 // Bolsillo Avispado: código compartido por la portada y las páginas de temas.
 (()=>{
+// Un enlace de campaña mal armado (/#revisar?utm_source=...) se corrige a /?utm_source=...#revisar para no perder de dónde llegó la persona.
+const mal=location.hash.match(/^(#[\w-]+)\?(utm_[^#]*)$/);if(mal){history.replaceState(null,'',location.pathname+'?'+mal[2]+mal[1]);addEventListener('load',()=>document.querySelector(mal[1])?.scrollIntoView())}
 // APP. Guarda una copia para abrir sin internet (sw.js) y recuerda si el navegador ofrece instalarla.
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.BAinstala=e;dispatchEvent(new Event('ba-instala'))});
 addEventListener('appinstalled',()=>window.BAev&&BAev('app_instalada'));
@@ -8,12 +10,18 @@ const muestra=document.documentElement.dataset.muestra==='1';
 
 // ANALÍTICA (Umami). Solo se manda el NOMBRE del evento. Nunca lo que la persona escribe.
 // El segundo dato es solo una etiqueta fija de la página (por ejemplo, el lugar del formulario).
-const ev=window.BAev=(n,d)=>{try{d?window.umami?.track(n,d):window.umami?.track(n)}catch(e){}};
+const manda=(n,d)=>{try{d?window.umami?.track(n,d):window.umami?.track(n)}catch(e){}};
+// Los nombres viejos siguen contando; estos también se cuentan con el nombre que usan las campañas.
+const OTRO={completar_diagnostico_credito:'completar_plan_credito',copiar_plan_credito:'copiar_plan',solicitar_informacion:'solicitar_taller'};
+const ev=window.BAev=(n,d)=>{manda(n,d);if(OTRO[n])manda(OTRO[n])};
 const aqui=(location.pathname.split('/').pop()||'index.html').replace('.html','');
 const REDES=[[/(^|\.)instagram\.com$/,'clic_instagram'],[/(^|\.)tiktok\.com$/,'clic_tiktok'],[/(^|\.)facebook\.com$/,'clic_facebook'],[/(^|\.)youtube\.com$/,'clic_youtube']];
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;
+const h=a.getAttribute('href');
+if(a.hostname==='wa.me')ev('compartir_whatsapp');else if(/facebook\.com\/sharer/.test(h))ev('compartir_facebook');
+if(/(^|\/)(mi-)?plan-de-credito\.html/.test(h))ev('click_plan_credito');else if(/cursos\.html|interes=cursos/.test(h))ev('click_curso');else if(/talleres\.html|interes=talleres|#organizaciones$/.test(h))ev('click_taller');
 if(a.dataset.ev){ev(a.dataset.ev);return}
-const h=a.getAttribute('href');if(/#revisar$/.test(h))ev('click_revisar_mensaje');else if(/#guia$/.test(h))ev('iniciar_guia_90_dias');
+if(/#revisar$/.test(h))ev('click_revisar_mensaje');else if(/#guia$/.test(h))ev('iniciar_guia_90_dias');
 else for(const [r,n] of REDES)if(r.test(a.hostname))ev(n)});
 
 // FECHA DE REVISIÓN. Un solo lugar para todas las guías. Se cambia SOLO cuando de verdad se revisó el contenido
@@ -35,11 +43,12 @@ const nodo=(t,x,c)=>{const n=document.createElement(t);if(x)n.textContent=x;if(c
 const copia=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){}
 const a=nodo('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let b=false;try{b=document.execCommand('copy')}catch(e){}a.remove();return b};
 window.BAcopia=copia;
-document.querySelectorAll('.comparte').forEach(d=>{const {t,u}=d.dataset;
-const w=nodo('a','WhatsApp','plano'),f=nodo('a','Facebook','plano'),c=nodo('button','Copiar enlace','plano'),s=nodo('span');
-w.href='https://wa.me/?text='+encodeURIComponent(t+' '+u+(u.includes('#')?'':'?utm_source=whatsapp'));f.href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(u);
+window.BAcomparte=d=>{const {t,u,largo}=d.dataset;
+const w=nodo('a',largo?'Compartir por WhatsApp':'WhatsApp','plano'),f=nodo('a',largo?'Compartir en Facebook':'Facebook','plano'),c=nodo('button','Copiar enlace','plano'),s=nodo('span');
+w.href='https://wa.me/?text='+encodeURIComponent(t+' '+u+(u.includes('#')?'':'?utm_source=whatsapp&utm_medium=compartir'));f.href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(u+(u.includes('#')?'':'?utm_source=facebook&utm_medium=compartir'));
 w.dataset.ev=f.dataset.ev='compartir_contenido';w.target=f.target='_blank';w.rel=f.rel='noopener';c.type='button';s.setAttribute('role','status');
-c.onclick=async()=>{ev('compartir_contenido');s.textContent=await copia(u)?'Enlace copiado':'No se pudo copiar. Mantén presionado el enlace de arriba.'};d.append(w,f,c,s)});
+c.onclick=async()=>{ev('compartir_contenido');s.textContent=await copia(u)?'Enlace copiado':'No se pudo copiar. Mantén presionado el enlace de arriba.'};d.append(w,f,c,s)};
+document.querySelectorAll('.comparte').forEach(BAcomparte);
 
 // LISTA DE CORREOS (Kit). La dirección del formulario es pública, no es una clave.
 const KIT='https://app.kit.com/forms/10380125/subscriptions';
@@ -88,7 +97,7 @@ if(o&&yaConfirmo&&aqui==='organizaciones'){const s=document.getElementById('org-
 if(o)o.addEventListener('submit',async e=>{e.preventDefault();const s=document.getElementById('org-estado'),r=document.getElementById('org-listo');if(o.elements.apellido2.value)return;
 const cs=[...o.querySelectorAll('[data-n]')],txt='Hola, quiero información para mi organización.\n\n'+cs.filter(c=>c.value.trim()).map(c=>c.dataset.n+': '+c.value.trim()).join('\n');
 if(ORG_URL&&!muestra){const b=o.querySelector('button');b.disabled=true;s.textContent='Un momento…';const c={};cs.forEach(x=>{if(x.name!=='correo')c[x.name]=x.value.trim()});c.interes='organizaciones';
-try{const d=await mandar(ORG_URL,o.elements.correo.value.trim(),c);if(d.status!=='success')throw 0;o.reset();ev('solicitar_informacion');s.textContent='Gracias. Recibimos tu solicitud y te contactaremos cuando haya información disponible. Revisa tu correo para confirmarla.';return}
+try{const d=await mandar(ORG_URL,o.elements.correo.value.trim(),c);if(d.status!=='success')throw 0;o.reset();ev('solicitar_informacion');s.textContent='Gracias. Recibimos tu solicitud y te avisaremos cuando haya información disponible. Revisa tu correo para confirmarla.';return}
 catch(_){s.textContent='No se pudo enviar. Puedes mandarla por mensaje:'}finally{b.disabled=false}}
 else s.textContent='Tu solicitud está escrita, pero todavía no se ha enviado. Cópiala y mándanosla por mensaje:';
 ev('solicitar_informacion');document.getElementById('org-texto').textContent=txt;r.hidden=false;r.scrollIntoView({block:'nearest'})});
