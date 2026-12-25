@@ -237,3 +237,6 @@ footer .enl{display:flex;flex-wrap:wrap;gap:4px 18px}footer .enl a{min-height:44
 /* ===== Quién está detrás ===== */
 .ceo{display:flex;align-items:center;gap:20px;margin:6px 0}.ceo img{width:128px;height:128px;border-radius:50%;object-fit:cover;border:3px solid var(--verde);flex:none}.ceo p{margin:0;display:grid;gap:2px}.ceo b{font:800 24px/1.2 Sora,system-ui,sans-serif}.ceo span{color:var(--soft)}
 @media(max-width:400px){.ceo img{width:104px;height:104px}}
+
+/* Los tres botones de la portada caben sin bajar en una laptop */
+@media(min-width:1000px){#inicio .lema .acc{gap:12px}#inicio .lema .acc .btn{padding-inline:16px}}

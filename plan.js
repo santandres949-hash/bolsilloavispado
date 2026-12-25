@@ -127,9 +127,9 @@ f.addEventListener('change',e=>{if(e.target.type==='radio'){empieza();r[e.target
 f.addEventListener('submit',e=>{e.preventDefault();if(!r[PREG[i][0]]){$('falta').textContent='Escoge una respuesta para continuar.';caja.querySelector('input').focus();return}
 if(i<PREG.length-1){i++;pinta(true)}else{ev('completar_diagnostico_credito');pon(ses,'ba-plan',r);muestra(true)}});
 $('atras').onclick=()=>{if(i){i--;pinta(true)}};
-const reinicia=()=>{r={};i=0;actual=null;empezo=false;pon(ses,'ba-plan',null);res.hidden=true;quiz.hidden=false;pinta();quiz.scrollIntoView();caja.querySelector('legend').focus({preventScroll:true})};
+const reinicia=()=>{r={};i=0;actual=null;empezo=false;pon(ses,'ba-plan',null);res.hidden=true;quiz.hidden=false;$('confirma').hidden=true;$('guardado').hidden=!vale(lee(loc,'ba-plan'));pinta();f.scrollIntoView();caja.querySelector('legend').focus({preventScroll:true})};
 document.querySelectorAll('.reinicia').forEach(b=>b.onclick=reinicia);
-$('empezar').onclick=e=>{e.preventDefault();if(actual){reinicia();empieza();return}empieza();quiz.scrollIntoView();caja.querySelector('legend').focus({preventScroll:true})};
+$('empezar').onclick=e=>{e.preventDefault();if(actual){reinicia();empieza();return}empieza();f.scrollIntoView();caja.querySelector('legend').focus({preventScroll:true})};
 const enlace=(k,c,txt)=>{const [n,u]=H[k],a=nodo('a',txt||n,c);a.href=u;a.dataset.ev='usar_herramienta_recomendada';return a};
 const lista=(id,xs)=>$(id).replaceChildren(...xs.map(x=>nodo('li',x)));
 function muestra(foco){actual=plan(r);const p=actual;
@@ -141,7 +141,7 @@ $('p-estado').textContent='';$('confirma').hidden=true;$('p-guardar').textConten
 quiz.hidden=true;res.hidden=false;avisa();if(foco){res.scrollIntoView();$('p-h').focus({preventScroll:true})}}
 const tr=x=>window.BAtr?BAtr(x):x;
 const texto=p=>[tr('MI PLAN PARA MEJORAR EL CRÉDITO'),'',tr('Mi prioridad:')+' '+tr(p.t),tr(p.x),...(p.nota?[tr(p.nota)]:[]),'',tr('Haz esto primero:'),...p.primero.map((x,j)=>(j+1)+'. '+tr(x)),'',tr('Después haz esto:'),...p.despues.map((x,j)=>(j+1)+'. '+tr(x)),'',tr('Herramientas:'),...p.h.map(k=>'- '+tr(H[k][0])+': '+new URL(document.documentElement.lang!=='es'&&k==='robo'?'https://www.identitytheft.gov':H[k][1],D).href),'',tr('Evita estos errores:'),...p.e.map(x=>'- '+tr(x)),'',tr('Información educativa, no es asesoría legal ni financiera. No garantiza un aumento del puntaje.'),tr('Hecho en')+' '+D+'mi-plan-de-credito.html'].join('\n');
-$('p-copiar').onclick=async()=>{const ok=await BAcopia(texto(actual));if(ok)ev('copiar_plan_credito');$('p-estado').textContent=ok?'Plan copiado. Pégalo en tus notas o en un mensaje.':'No se pudo copiar. Usa el botón de imprimir.'};
+$('p-copiar').onclick=async()=>{const ok=await BAcopia(texto(actual));if(ok)ev('copiar_plan_credito');$('p-estado').textContent=ok?'Plan copiado. Pégalo en tus notas. Si lo mandas por mensaje, quien lo reciba verá tu plan.':'No se pudo copiar. Usa el botón de imprimir.'};
 $('p-imprimir').onclick=()=>print();
 $('p-guardar').onclick=()=>{const ok=pon(loc,'ba-plan',r);$('p-estado').textContent=ok?'Plan guardado. Vuelve a esta página en este dispositivo para verlo.':'Tu navegador no dejó guardarlo. Cópialo o imprímelo.';if(ok){$('p-borrar').hidden=false;$('guardado').hidden=true}};
 // Confirmación dentro de la página, sin ventanas emergentes. Sirve para los dos botones de borrar.
