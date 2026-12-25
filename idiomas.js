@@ -600,7 +600,9 @@ window.BA_IDIOMAS={
   "Mi plan de crédito": "My credit plan",
   "Seis preguntas y tus pasos": "Six questions and your steps",
   "¿No sabes por dónde empezar? Contesta seis preguntas y te armamos un plan.": "Not sure where to start? Answer six questions and get a plan.",
-  "Crear mi plan gratis": "Create my free plan"
+  "Crear mi plan gratis": "Create my free plan",
+  "CEO de Bolsillo Avispado": "CEO of Bolsillo Avispado",
+  "Foto de Andres Santos": "Photo of Andres Santos"
  },
  "pt": {
   "Saltar al contenido": "Ir para o conteúdo",
@@ -1202,7 +1204,9 @@ window.BA_IDIOMAS={
   "Mi plan de crédito": "Meu plano de crédito",
   "Seis preguntas y tus pasos": "Seis perguntas e seus passos",
   "¿No sabes por dónde empezar? Contesta seis preguntas y te armamos un plan.": "Não sabe por onde começar? Responda seis perguntas e receba um plano.",
-  "Crear mi plan gratis": "Criar meu plano grátis"
+  "Crear mi plan gratis": "Criar meu plano grátis",
+  "CEO de Bolsillo Avispado": "CEO do Bolsillo Avispado",
+  "Foto de Andres Santos": "Foto de Andres Santos"
  },
  "fr": {
   "Saltar al contenido": "Aller au contenu",
@@ -1804,6 +1808,8 @@ window.BA_IDIOMAS={
   "Mi plan de crédito": "Mon plan de crédit",
   "Seis preguntas y tus pasos": "Six questions et vos étapes",
   "¿No sabes por dónde empezar? Contesta seis preguntas y te armamos un plan.": "Vous ne savez pas par où commencer ? Répondez à six questions et recevez un plan.",
-  "Crear mi plan gratis": "Créer mon plan gratuit"
+  "Crear mi plan gratis": "Créer mon plan gratuit",
+  "CEO de Bolsillo Avispado": "PDG de Bolsillo Avispado",
+  "Foto de Andres Santos": "Photo d’Andres Santos"
  }
 };
