@@ -1,5 +1,7 @@
-// Selector de idioma de Mi plan de crédito. Es el mismo de la portada.
+// Selector de idioma de Mi plan de crédito y de las guías por tema. Es el mismo de la portada.
+// Cada página dice en la etiqueta script qué archivo de traducciones usa: data-archivo y data-nombre.
 (()=>{
+const mio=document.currentScript.dataset,pagina=location.pathname.split('/').pop().replace(/\.html$/,'');
 const oficiales={'https://reportefraude.ftc.gov':'https://reportfraud.ftc.gov','https://www.robodeidentidad.gov':'https://www.identitytheft.gov','https://consumidor.ftc.gov':'https://consumer.ftc.gov','https://www.consumerfinance.gov/es/':'https://www.consumerfinance.gov/','https://consumidor.ftc.gov/alertas-para-consumidores':'https://consumer.ftc.gov/consumer-alerts'};
 let dic=null;const origen=new WeakMap(),titulo=document.title,ATR=['placeholder','aria-label','alt'];
 const traduce=x=>{if(!dic)return x;const k=x.replace(/\s+/g,' ').trim();let v=dic[k],m;
@@ -15,10 +17,10 @@ if(e.tagName==='A'){let o=origen.get(e)||{};if(!('href' in o)){o.href=e.getAttri
 const recorre=raiz=>{if(raiz.nodeType===3){nodoTexto(raiz);return}if(raiz.nodeType!==1)return;elem(raiz);const w=document.createTreeWalker(raiz,5);let n;while(n=w.nextNode())n.nodeType===3?nodoTexto(n):elem(n)};
 new MutationObserver(l=>{if(dic)l.forEach(m=>m.addedNodes.forEach(recorre))}).observe(document.body,{childList:true,subtree:true});
 const trae=(v,u)=>window[v]?Promise.resolve():new Promise((ok,mal)=>{const x=document.createElement('script');x.src=u;x.onload=ok;x.onerror=()=>{x.remove();mal()};document.head.append(x)});
-const cargar=()=>Promise.all([trae('BA_IDIOMAS','idiomas.js?v=7'),trae('BA_PLAN_IDIOMAS','plan-idiomas.js?v=2')]);
+const cargar=()=>Promise.all([trae('BA_IDIOMAS','idiomas.js?v=8'),trae(mio.nombre,mio.archivo)]);
 let pedido=0;
 const ponIdioma=async l=>{const yo=++pedido;if(l!=='es'){try{await cargar()}catch(e){return}}if(yo!==pedido)return;
-dic=l==='es'?null:{...window.BA_IDIOMAS[l],...window.BA_PLAN_IDIOMAS[l]};document.documentElement.lang=l;recorre(document.body);document.title=dic?dic['#titulo-plan']:titulo;
+dic=l==='es'?null:{...window.BA_IDIOMAS[l],...window[mio.nombre][l]};document.documentElement.lang=l;recorre(document.body);document.title=dic?dic['#titulo-'+pagina]||dic['#titulo-plan']||titulo:titulo;
 document.querySelectorAll('#idiomas button').forEach(b=>b.setAttribute('aria-pressed',b.lang===l));try{localStorage.setItem('ba-idioma',l)}catch(e){}};
 document.getElementById('idiomas').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ponIdioma(b.lang)});
 let guardado=new URLSearchParams(location.search).get('lang');if(!guardado)try{guardado=localStorage.getItem('ba-idioma')}catch(e){}
