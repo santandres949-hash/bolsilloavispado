@@ -598,8 +598,8 @@ window.BA_IDIOMAS={
   "Lee nuestras reglas": "Read our rules (in Spanish)",
   "Mi plan": "My plan",
   "Mi plan de crédito": "My credit plan",
-  "Seis preguntas y tus pasos": "Six questions and your steps (in Spanish)",
-  "¿No sabes por dónde empezar? Contesta seis preguntas y te armamos un plan.": "Not sure where to start? Answer six questions and get a plan (in Spanish).",
+  "Seis preguntas y tus pasos": "Six questions and your steps",
+  "¿No sabes por dónde empezar? Contesta seis preguntas y te armamos un plan.": "Not sure where to start? Answer six questions and get a plan.",
   "Crear mi plan gratis": "Create my free plan"
  },
  "pt": {
@@ -1200,8 +1200,8 @@ window.BA_IDIOMAS={
   "Lee nuestras reglas": "Leia nossas regras (em espanhol)",
   "Mi plan": "Meu plano",
   "Mi plan de crédito": "Meu plano de crédito",
-  "Seis preguntas y tus pasos": "Seis perguntas e seus passos (em espanhol)",
-  "¿No sabes por dónde empezar? Contesta seis preguntas y te armamos un plan.": "Não sabe por onde começar? Responda seis perguntas e receba um plano (em espanhol).",
+  "Seis preguntas y tus pasos": "Seis perguntas e seus passos",
+  "¿No sabes por dónde empezar? Contesta seis preguntas y te armamos un plan.": "Não sabe por onde começar? Responda seis perguntas e receba um plano.",
   "Crear mi plan gratis": "Criar meu plano grátis"
  },
  "fr": {
@@ -1802,8 +1802,8 @@ window.BA_IDIOMAS={
   "Lee nuestras reglas": "Lire nos règles (en espagnol)",
   "Mi plan": "Mon plan",
   "Mi plan de crédito": "Mon plan de crédit",
-  "Seis preguntas y tus pasos": "Six questions et vos étapes (en espagnol)",
-  "¿No sabes por dónde empezar? Contesta seis preguntas y te armamos un plan.": "Vous ne savez pas par où commencer ? Répondez à six questions et recevez un plan (en espagnol).",
+  "Seis preguntas y tus pasos": "Six questions et vos étapes",
+  "¿No sabes por dónde empezar? Contesta seis preguntas y te armamos un plan.": "Vous ne savez pas par où commencer ? Répondez à six questions et recevez un plan.",
   "Crear mi plan gratis": "Créer mon plan gratuit"
  }
 };
