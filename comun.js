@@ -81,14 +81,14 @@ f.addEventListener('submit',async e=>{e.preventDefault();if(f.elements.apellido2
 const xs=f.dataset.interes?[f.dataset.interes]:[...f.querySelectorAll('[name=interes]:checked')].map(c=>c.value);
 if(!xs.length){s.textContent='Marca por lo menos una opción.';return}
 if(!ESPERA_URL||muestra){s.textContent='Esto es una vista previa: el formulario todavía no guarda correos.';return}
-bt.disabled=true;s.textContent='Un momento…';let d;try{d=await mandar(ESPERA_URL,f.elements.email_address.value.trim(),{interes:xs.join(', ')})}catch(_){}
-bt.disabled=false;if(d&&d.status==='success'){f.reset();xs.forEach(x=>ev('lista_espera',{interes:x}));s.textContent='Listo. Revisa tu correo para confirmar. Te escribimos cuando haya noticias.'}
+bt.disabled=true;s.textContent='Un momento…';let d;const co=f.elements.email_address.value.trim(),sem=f.elements.consejos?.checked;try{d=await mandar(ESPERA_URL,co,{interes:xs.join(', ')})}catch(_){}
+bt.disabled=false;if(d&&d.status==='success'){f.reset();xs.forEach(x=>{ev('lista_espera',{interes:x});ev({cursos:'lista_espera_curso',guias:'lista_espera_guias',talleres:'lista_espera_talleres',novedades:'lista_espera_novedades'}[x]||'lista_espera_otro')});if(sem){mandar(KIT,co,{}).then(z=>{if(z.status==='success'){ev('suscribirse',{lugar:aqui+'-consejos'});ev('suscribirse_despues_diagnostico')}}).catch(()=>{})}s.textContent='Listo. Revisa tu correo para confirmar. Te escribimos cuando haya noticias.'}
 else if(d&&d.status==='quarantined'&&/^https:\/\/([a-z0-9-]+\.)*(kit|convertkit)\.com\//.test(d.url||''))location.href=d.url;
 else s.textContent='No se pudo guardar. Revisa tu correo y tu internet, y prueba otra vez.'})});
 
 // ENLACES PAGADOS. Hoy no hay ninguno. Cuando los haya: <a data-pagado="nombre" href="...">.
 // Se marcan solos con el aviso al lado y con rel="sponsored".
-document.querySelectorAll('a[data-pagado]').forEach(a=>{a.rel='sponsored nofollow noopener';a.after(' ',nodo('small','Publicidad: ganamos una comisión si abres una cuenta.','pagado'));a.addEventListener('click',()=>ev('clic_pagado',{nombre:a.dataset.pagado}))});
+document.querySelectorAll('a[data-pagado]').forEach(a=>{a.rel='sponsored nofollow noopener';a.after(' ',nodo('small','Este enlace es una recomendación comercial. Bolsillo Avispado podría recibir una comisión, sin costo adicional para ti.','pagado'));a.addEventListener('click',()=>ev('clic_pagado',{nombre:a.dataset.pagado}))});
 const im=document.getElementById('imprimir');if(im)im.onclick=()=>{ev('imprimir_hoja');print()};
 
 const o=document.getElementById('org');
@@ -96,8 +96,9 @@ if(o&&(!ORG_URL||muestra))o.querySelector('button').textContent='Preparar mi sol
 if(o&&yaConfirmo&&aqui==='organizaciones'){const s=document.getElementById('org-estado');s.textContent=CONF+'Recibimos tu solicitud.';addEventListener('load',()=>s.scrollIntoView({block:'center'}))}
 if(o)o.addEventListener('submit',async e=>{e.preventDefault();const s=document.getElementById('org-estado'),r=document.getElementById('org-listo');if(o.elements.apellido2.value)return;
 const cs=[...o.querySelectorAll('[data-n]')],txt='Hola, quiero información para mi organización.\n\n'+cs.filter(c=>c.value.trim()).map(c=>c.dataset.n+': '+c.value.trim()).join('\n');
-if(ORG_URL&&!muestra){const b=o.querySelector('button');b.disabled=true;s.textContent='Un momento…';const c={};cs.forEach(x=>{if(x.name!=='correo')c[x.name]=x.value.trim()});c.interes='organizaciones';
-try{const d=await mandar(ORG_URL,o.elements.correo.value.trim(),c);if(d.status!=='success')throw 0;o.reset();ev('solicitar_informacion');s.textContent='Gracias. Recibimos tu solicitud y te avisaremos cuando haya información disponible. Revisa tu correo para confirmarla.';return}
+if(ORG_URL&&!muestra){const b=o.querySelector('button');b.disabled=true;s.textContent='Un momento…';const c={};const ex=[];cs.forEach(x=>{const v=x.value.trim();if(x.dataset.extra){if(v)ex.push(x.dataset.n+': '+v)}else if(x.name!=='correo')c[x.name]=v});if(ex.length)c.mensaje=ex.join('. ')+(c.mensaje?'. Mensaje: '+c.mensaje:''); // Kit no tiene campo propio para modalidad y fecha
+c.interes='organizaciones';
+try{const d=await mandar(ORG_URL,o.elements.correo.value.trim(),c);if(d.status!=='success')throw 0;o.reset();ev('solicitar_informacion');s.textContent='Gracias. Recibimos tu solicitud y te contactaremos cuando haya información disponible. Revisa tu correo para confirmarla.';return}
 catch(_){s.textContent='No se pudo enviar. Puedes mandarla por mensaje:'}finally{b.disabled=false}}
 else s.textContent='Tu solicitud está escrita, pero todavía no se ha enviado. Cópiala y mándanosla por mensaje:';
 ev('solicitar_informacion');document.getElementById('org-texto').textContent=txt;r.hidden=false;r.scrollIntoView({block:'nearest'})});

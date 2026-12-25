@@ -1,6 +1,10 @@
 // Traducciones de Privacidad y de Lo que viene (lista de espera). Clave: el texto en español.
 window.BA_PAGINAS_IDIOMAS={
  "en": {
+  "Quiero recibir novedades": "I want to get news",
+  "Quiero guías descargables": "I want downloadable guides",
+  "Me interesan los talleres": "I’m interested in the workshops",
+  "Me interesan los cursos": "I’m interested in the courses",
   "Inicio": "Home",
   "› Privacidad": "› Privacy",
   "Política de privacidad": "Privacy policy",
@@ -34,9 +38,6 @@ window.BA_PAGINAS_IDIOMAS={
   "Entrar a la lista de espera": "Join the waiting list",
   "Lista de espera": "Waiting list",
   "¿Qué te interesa?": "What are you interested in?",
-  "Cursos de crédito": "Credit courses",
-  "Talleres para organizaciones": "Workshops for organizations",
-  "Guías y plantillas": "Guides and templates",
   "Membresía": "Membership",
   "Servicios educativos": "Educational services",
   "Productos recomendados (algunos con enlace de afiliado, siempre marcado)": "Recommended products (some with affiliate links, always labeled)",
@@ -65,6 +66,10 @@ window.BA_PAGINAS_IDIOMAS={
   "#titulo-proximamente": "Coming soon: courses, workshops and guides | Bolsillo Avispado"
  },
  "pt": {
+  "Quiero recibir novedades": "Quero receber novidades",
+  "Quiero guías descargables": "Quero guias para baixar",
+  "Me interesan los talleres": "Tenho interesse nas oficinas",
+  "Me interesan los cursos": "Tenho interesse nos cursos",
   "Inicio": "Início",
   "› Privacidad": "› Privacidade",
   "Política de privacidad": "Política de privacidade",
@@ -98,9 +103,6 @@ window.BA_PAGINAS_IDIOMAS={
   "Entrar a la lista de espera": "Entrar na lista de espera",
   "Lista de espera": "Lista de espera",
   "¿Qué te interesa?": "O que interessa a você?",
-  "Cursos de crédito": "Cursos de crédito",
-  "Talleres para organizaciones": "Oficinas para organizações",
-  "Guías y plantillas": "Guias e modelos",
   "Membresía": "Assinatura",
   "Servicios educativos": "Serviços educativos",
   "Productos recomendados (algunos con enlace de afiliado, siempre marcado)": "Produtos recomendados (alguns com link de afiliado, sempre identificado)",
@@ -129,6 +131,10 @@ window.BA_PAGINAS_IDIOMAS={
   "#titulo-proximamente": "O que vem por aí: cursos, oficinas e guias | Bolsillo Avispado"
  },
  "fr": {
+  "Quiero recibir novedades": "Je veux recevoir les nouveautés",
+  "Quiero guías descargables": "Je veux des guides à télécharger",
+  "Me interesan los talleres": "Les ateliers m’intéressent",
+  "Me interesan los cursos": "Les cours m’intéressent",
   "Inicio": "Accueil",
   "› Privacidad": "› Confidentialité",
   "Política de privacidad": "Politique de confidentialité",
@@ -162,9 +168,6 @@ window.BA_PAGINAS_IDIOMAS={
   "Entrar a la lista de espera": "Rejoindre la liste d’attente",
   "Lista de espera": "Liste d’attente",
   "¿Qué te interesa?": "Qu’est-ce qui vous intéresse ?",
-  "Cursos de crédito": "Cours sur le crédit",
-  "Talleres para organizaciones": "Ateliers pour les organisations",
-  "Guías y plantillas": "Guides et modèles",
   "Membresía": "Abonnement",
   "Servicios educativos": "Services éducatifs",
   "Productos recomendados (algunos con enlace de afiliado, siempre marcado)": "Produits recommandés (certains avec lien d’affiliation, toujours signalé)",

@@ -1,6 +1,7 @@
 // Traducciones de las guías por tema. Clave: el texto en español.
 window.BA_GUIAS_IDIOMAS={
 "en": {
+"Esta información es educativa. No es asesoría legal ni financiera. Disputa solamente información que sea incorrecta, incompleta o que no te pertenezca.": "This information is educational. It is not legal or financial advice. Only dispute information that is incorrect, incomplete or not yours.",
 "› Cómo saber si es estafa": "› How to tell if it’s a scam",
 "Casi todas las estafas se parecen: dicen que son alguien conocido, inventan un problema o un premio, te apuran y te dicen cómo pagar.": "Almost all scams look alike: they say they’re someone you know, invent a problem or a prize, rush you and tell you how to pay.",
 "Revisar mi mensaje": "Check my message",
@@ -381,6 +382,7 @@ window.BA_GUIAS_IDIOMAS={
 "Fuentes:": "Sources:"
 },
 "pt": {
+"Esta información es educativa. No es asesoría legal ni financiera. Disputa solamente información que sea incorrecta, incompleta o que no te pertenezca.": "Esta informação é educativa. Não é assessoria jurídica nem financeira. Conteste somente informações incorretas, incompletas ou que não sejam suas.",
 "› Cómo saber si es estafa": "› Como saber se é golpe",
 "Casi todas las estafas se parecen: dicen que son alguien conocido, inventan un problema o un premio, te apuran y te dicen cómo pagar.": "Quase todos os golpes se parecem: dizem ser alguém conhecido, inventam um problema ou um prêmio, apressam você e dizem como pagar.",
 "Revisar mi mensaje": "Verificar minha mensagem",
@@ -761,6 +763,7 @@ window.BA_GUIAS_IDIOMAS={
 "Fuentes:": "Fontes:"
 },
 "fr": {
+"Esta información es educativa. No es asesoría legal ni financiera. Disputa solamente información que sea incorrecta, incompleta o que no te pertenezca.": "Ces informations sont éducatives. Ce ne sont pas des conseils juridiques ni financiers. Contestez seulement les informations incorrectes, incomplètes ou qui ne vous concernent pas.",
 "› Cómo saber si es estafa": "› Comment savoir si c’est une arnaque",
 "Casi todas las estafas se parecen: dicen que son alguien conocido, inventan un problema o un premio, te apuran y te dicen cómo pagar.": "Presque toutes les arnaques se ressemblent : on prétend être quelqu’un de connu, on invente un problème ou un prix, on vous presse et on vous dit comment payer.",
 "Revisar mi mensaje": "Vérifier mon message",
