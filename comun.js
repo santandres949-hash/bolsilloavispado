@@ -1,5 +1,9 @@
 // Bolsillo Avispado: código compartido por la portada y las páginas de temas.
 (()=>{
+// APP. Guarda una copia para abrir sin internet (sw.js) y recuerda si el navegador ofrece instalarla.
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.BAinstala=e;dispatchEvent(new Event('ba-instala'))});
+addEventListener('appinstalled',()=>window.BAev&&BAev('app_instalada'));
+if('serviceWorker' in navigator&&/^(bolsilloavispado\.com|127\.0\.0\.1)$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(()=>{}));
 const muestra=document.documentElement.dataset.muestra==='1';
 
 // ANALÍTICA (Umami). Solo se manda el NOMBRE del evento. Nunca lo que la persona escribe.

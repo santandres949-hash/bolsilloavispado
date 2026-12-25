@@ -604,7 +604,10 @@ window.BA_IDIOMAS={
   "CEO de Bolsillo Avispado": "CEO of Bolsillo Avispado",
   "Foto de Andres Santos": "Photo of Andres Santos",
   "Crear mi plan de crédito gratis": "Create my free credit plan",
-  "Cómo arreglar y mejorar tu crédito": "How to fix and improve your credit"
+  "Cómo arreglar y mejorar tu crédito": "How to fix and improve your credit",
+  "Descargar la app": "Get the app",
+  "Llévalas en tu teléfono": "Take them on your phone",
+  "Instala la app gratis en iPhone, Android o Windows.": "Install the free app on iPhone, Android or Windows."
  },
  "pt": {
   "Saltar al contenido": "Ir para o conteúdo",
@@ -1210,7 +1213,10 @@ window.BA_IDIOMAS={
   "CEO de Bolsillo Avispado": "CEO do Bolsillo Avispado",
   "Foto de Andres Santos": "Foto de Andres Santos",
   "Crear mi plan de crédito gratis": "Criar meu plano de crédito grátis",
-  "Cómo arreglar y mejorar tu crédito": "Como arrumar e melhorar seu crédito"
+  "Cómo arreglar y mejorar tu crédito": "Como arrumar e melhorar seu crédito",
+  "Descargar la app": "Baixar o app",
+  "Llévalas en tu teléfono": "Leve-as no seu celular",
+  "Instala la app gratis en iPhone, Android o Windows.": "Instale o app grátis no iPhone, Android ou Windows."
  },
  "fr": {
   "Saltar al contenido": "Aller au contenu",
@@ -1816,6 +1822,9 @@ window.BA_IDIOMAS={
   "CEO de Bolsillo Avispado": "PDG de Bolsillo Avispado",
   "Foto de Andres Santos": "Photo d’Andres Santos",
   "Crear mi plan de crédito gratis": "Créer mon plan de crédit gratuit",
-  "Cómo arreglar y mejorar tu crédito": "Comment réparer et améliorer votre crédit"
+  "Cómo arreglar y mejorar tu crédito": "Comment réparer et améliorer votre crédit",
+  "Descargar la app": "Télécharger l’application",
+  "Llévalas en tu teléfono": "Emportez-les sur votre téléphone",
+  "Instala la app gratis en iPhone, Android o Windows.": "Installez l’application gratuite sur iPhone, Android ou Windows."
  }
 };

@@ -1,1 +1,90 @@
-{"name": "Bolsillo Avispado", "short_name": "Avispado", "description": "Revisa si un mensaje es estafa, ordena tu crédito en 90 días y haz tu carta para corregir errores. Herramientas gratis y en español.", "lang": "es", "start_url": "/", "display": "browser", "background_color": "#0b0616", "theme_color": "#0b0616", "icons": [{"src": "icono-180.png", "sizes": "180x180", "type": "image/png"}, {"src": "icono-512.png", "sizes": "512x512", "type": "image/png"}]}
+{
+ "id": "/",
+ "name": "Bolsillo Avispado",
+ "short_name": "Avispado",
+ "description": "Revisa si un mensaje es estafa, haz tu plan para mejorar tu crédito y prepara tu carta para corregir errores. Herramientas gratis y en español.",
+ "lang": "es",
+ "dir": "ltr",
+ "categories": [
+  "education",
+  "finance"
+ ],
+ "start_url": "/?utm_source=app",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#0b0616",
+ "theme_color": "#0b0616",
+ "icons": [
+  {
+   "src": "icono-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Revisar un mensaje",
+   "url": "/?utm_source=app#revisar",
+   "icons": [
+    {
+     "src": "icono-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Mi plan de crédito",
+   "url": "/mi-plan-de-credito.html?utm_source=app",
+   "icons": [
+    {
+     "src": "icono-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Me estafaron",
+   "url": "/que-hacer-si-te-estafaron.html?utm_source=app",
+   "icons": [
+    {
+     "src": "icono-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "captura-revisar.jpg",
+   "sizes": "780x1560",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Revisa si un mensaje es estafa"
+  },
+  {
+   "src": "captura-plan.jpg",
+   "sizes": "780x1560",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Mi plan para mejorar el crédito"
+  },
+  {
+   "src": "captura-windows.jpg",
+   "sizes": "1280x800",
+   "type": "image/jpeg",
+   "form_factor": "wide",
+   "label": "Bolsillo Avispado en la computadora"
+  }
+ ]
+}

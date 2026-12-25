@@ -17,7 +17,7 @@ if(e.tagName==='A'){let o=origen.get(e)||{};if(!('href' in o)){o.href=e.getAttri
 const recorre=raiz=>{if(raiz.nodeType===3){nodoTexto(raiz);return}if(raiz.nodeType!==1)return;elem(raiz);const w=document.createTreeWalker(raiz,5);let n;while(n=w.nextNode())n.nodeType===3?nodoTexto(n):elem(n)};
 new MutationObserver(l=>{if(dic)l.forEach(m=>m.addedNodes.forEach(recorre))}).observe(document.body,{childList:true,subtree:true});
 const trae=(v,u)=>window[v]?Promise.resolve():new Promise((ok,mal)=>{const x=document.createElement('script');x.src=u;x.onload=ok;x.onerror=()=>{x.remove();mal()};document.head.append(x)});
-const cargar=()=>Promise.all([trae('BA_IDIOMAS','idiomas.js?v=9'),trae(mio.nombre,mio.archivo)]);
+const cargar=()=>Promise.all([trae('BA_IDIOMAS','idiomas.js?v=10'),trae(mio.nombre,mio.archivo)]);
 let pedido=0;
 const ponIdioma=async l=>{const yo=++pedido;if(l!=='es'){try{await cargar()}catch(e){return}}if(yo!==pedido)return;
 dic=l==='es'?null:{...window.BA_IDIOMAS[l],...window[mio.nombre][l]};document.documentElement.lang=l;recorre(document.body);document.title=dic?dic['#titulo-'+pagina]||dic['#titulo-plan']||titulo:titulo;
