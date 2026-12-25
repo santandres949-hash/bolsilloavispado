@@ -246,3 +246,5 @@ footer .enl{display:flex;flex-wrap:wrap;gap:4px 18px}footer .enl a{min-height:44
 .app-ico{display:grid;justify-items:center;gap:14px;text-align:center}.app-ico img{border-radius:40px;width:180px;height:180px}.app-ico p{max-width:30ch;margin:0}
 .lleva{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:26px}.lleva img{border-radius:16px;width:72px;height:72px}.lleva p{margin:0;flex:1 1 240px;display:grid}.lleva b{font:700 20px/1.3 Sora,system-ui,sans-serif}
 #pasos .acc a:not(.btn){display:inline-flex;align-items:center;min-height:44px}
+.rapidos{margin-top:22px}#org+#org-estado{margin-top:14px;font-weight:700}#org-listo[hidden]{display:none!important}#viene .hoja{align-content:start}#viene .hoja .btn{justify-self:start}
+@media(min-width:1001px) and (max-width:1200px){header nav a{font-size:15px}.g>a{padding-inline:8px}header .in{gap:12px}}

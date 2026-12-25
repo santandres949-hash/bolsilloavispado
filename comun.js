@@ -66,6 +66,7 @@ const x=await fetch(url,{method:'POST',headers:{Accept:'application/json'},body:
 const yaConfirmo=new URLSearchParams(location.search).get('correo')==='confirmado',CONF='¡Listo! Tu correo quedó confirmado. ';
 document.querySelectorAll('form.espera').forEach(f=>{const s=f.querySelector('.estado'),bt=f.querySelector('button'),alt=f.parentElement.querySelector('.sin-espera');
 const lista=ESPERA_URL||muestra;f.hidden=!lista;if(alt)alt.hidden=!!lista;
+const pide=new URLSearchParams(location.search).get('interes');f.querySelectorAll('[name=interes]').forEach(c=>{if(c.value===pide)c.checked=true}); // viene marcada desde la portada
 if(yaConfirmo&&lista){s.textContent=CONF+'Te escribimos cuando haya noticias.';addEventListener('load',()=>s.scrollIntoView({block:'center'}))}
 f.addEventListener('submit',async e=>{e.preventDefault();if(f.elements.apellido2.value||bt.disabled)return;
 const xs=f.dataset.interes?[f.dataset.interes]:[...f.querySelectorAll('[name=interes]:checked')].map(c=>c.value);
@@ -82,12 +83,12 @@ document.querySelectorAll('a[data-pagado]').forEach(a=>{a.rel='sponsored nofollo
 const im=document.getElementById('imprimir');if(im)im.onclick=()=>{ev('imprimir_hoja');print()};
 
 const o=document.getElementById('org');
-if(o&&ORG_URL&&!muestra)o.querySelector('button').textContent='Enviar mi solicitud';
-if(o&&yaConfirmo){const s=document.getElementById('org-estado');s.textContent=CONF+'Recibimos tu solicitud.';addEventListener('load',()=>s.scrollIntoView({block:'center'}))}
+if(o&&(!ORG_URL||muestra))o.querySelector('button').textContent='Preparar mi solicitud';
+if(o&&yaConfirmo&&aqui==='organizaciones'){const s=document.getElementById('org-estado');s.textContent=CONF+'Recibimos tu solicitud.';addEventListener('load',()=>s.scrollIntoView({block:'center'}))}
 if(o)o.addEventListener('submit',async e=>{e.preventDefault();const s=document.getElementById('org-estado'),r=document.getElementById('org-listo');if(o.elements.apellido2.value)return;
 const cs=[...o.querySelectorAll('[data-n]')],txt='Hola, quiero información para mi organización.\n\n'+cs.filter(c=>c.value.trim()).map(c=>c.dataset.n+': '+c.value.trim()).join('\n');
 if(ORG_URL&&!muestra){const b=o.querySelector('button');b.disabled=true;s.textContent='Un momento…';const c={};cs.forEach(x=>{if(x.name!=='correo')c[x.name]=x.value.trim()});c.interes='organizaciones';
-try{const d=await mandar(ORG_URL,o.elements.correo.value.trim(),c);if(d.status!=='success')throw 0;o.reset();ev('solicitar_informacion');s.textContent='Recibimos tu solicitud. Revisa tu correo para confirmarla. Te escribimos cuando los talleres estén disponibles.';return}
+try{const d=await mandar(ORG_URL,o.elements.correo.value.trim(),c);if(d.status!=='success')throw 0;o.reset();ev('solicitar_informacion');s.textContent='Gracias. Recibimos tu solicitud y te contactaremos cuando haya información disponible. Revisa tu correo para confirmarla.';return}
 catch(_){s.textContent='No se pudo enviar. Puedes mandarla por mensaje:'}finally{b.disabled=false}}
 else s.textContent='Tu solicitud está escrita, pero todavía no se ha enviado. Cópiala y mándanosla por mensaje:';
 ev('solicitar_informacion');document.getElementById('org-texto').textContent=txt;r.hidden=false;r.scrollIntoView({block:'nearest'})});
