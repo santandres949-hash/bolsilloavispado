@@ -3,7 +3,9 @@
 const muestra=document.documentElement.dataset.muestra==='1';
 
 // ANALÍTICA (Umami). Solo se manda el NOMBRE del evento. Nunca lo que la persona escribe.
-const ev=window.BAev=n=>{try{window.umami?.track(n)}catch(e){}};
+// El segundo dato es solo una etiqueta fija de la página (por ejemplo, el lugar del formulario).
+const ev=window.BAev=(n,d)=>{try{d?window.umami?.track(n,d):window.umami?.track(n)}catch(e){}};
+const aqui=(location.pathname.split('/').pop()||'index.html').replace('.html','');
 const REDES=[[/(^|\.)instagram\.com$/,'clic_instagram'],[/(^|\.)tiktok\.com$/,'clic_tiktok'],[/(^|\.)facebook\.com$/,'clic_facebook'],[/(^|\.)youtube\.com$/,'clic_youtube']];
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;
 if(a.dataset.ev){ev(a.dataset.ev);return}
@@ -34,18 +36,40 @@ const datos=new FormData;datos.append('email_address',f.elements.email_address.v
 try{const x=await fetch(KIT,{method:'POST',headers:{Accept:'application/json'},body:datos});d=await x.json()}
 catch(_){bt.disabled=false;dice('No se pudo conectar. Revisa tu internet y prueba otra vez.');return}
 bt.disabled=false;
-if(d.status==='success'){f.reset();ev('suscribirse');dice('Listo. Revisa tu correo para confirmar la suscripción. Si no lo ves, mira en correo no deseado.')}
+if(d.status==='success'){f.reset();ev('suscribirse',{lugar:aqui+(f.id?'-'+f.id:'')});dice('Listo. Revisa tu correo para confirmar la suscripción. Si no lo ves, mira en correo no deseado.')}
 else if(d.status==='quarantined'&&/^https:\/\/([a-z0-9-]+\.)*(kit|convertkit)\.com\//.test(d.url||''))location.href=d.url;
 else dice('No se pudo guardar. Revisa que el correo esté bien escrito y prueba otra vez.')})});
 
-// SOLICITUDES DE ORGANIZACIONES. Pega en ORG_URL la dirección de un servicio de formularios para recibirlas solas.
-// Con ORG_URL vacío no se envía nada: se prepara el texto para que la persona lo mande por mensaje.
-const ORG_URL='';
+// LISTA DE ESPERA Y ORGANIZACIONES (Kit). Pega aquí la dirección de cada formulario de Kit.
+// Los campos personalizados tienen que existir en Kit con estos nombres: interes, nombre, organizacion, ciudad, tipo, participantes, tema, mensaje.
+// Con la dirección vacía, la lista de espera no se muestra y la solicitud se prepara para mandarla por mensaje.
+const ESPERA_URL='https://app.kit.com/forms/10380826/subscriptions',ORG_URL='https://app.kit.com/forms/10380831/subscriptions';
+const mandar=async(url,correo,campos)=>{const f=new FormData;f.append('email_address',correo);for(const k in campos)if(campos[k])f.append('fields['+k+']',campos[k]);
+const x=await fetch(url,{method:'POST',headers:{Accept:'application/json'},body:f});return x.json()};
+const yaConfirmo=new URLSearchParams(location.search).get('correo')==='confirmado',CONF='¡Listo! Tu correo quedó confirmado. ';
+document.querySelectorAll('form.espera').forEach(f=>{const s=f.querySelector('.estado'),bt=f.querySelector('button'),alt=f.parentElement.querySelector('.sin-espera');
+const lista=ESPERA_URL||muestra;f.hidden=!lista;if(alt)alt.hidden=!!lista;
+if(yaConfirmo&&lista){s.textContent=CONF+'Te escribimos cuando haya noticias.';addEventListener('load',()=>s.scrollIntoView({block:'center'}))}
+f.addEventListener('submit',async e=>{e.preventDefault();if(f.elements.apellido2.value||bt.disabled)return;
+const xs=f.dataset.interes?[f.dataset.interes]:[...f.querySelectorAll('[name=interes]:checked')].map(c=>c.value);
+if(!xs.length){s.textContent='Marca por lo menos una opción.';return}
+if(!ESPERA_URL){s.textContent='Esto es una vista previa: el formulario todavía no guarda correos.';return}
+bt.disabled=true;s.textContent='Un momento…';let d;try{d=await mandar(ESPERA_URL,f.elements.email_address.value.trim(),{interes:xs.join(', ')})}catch(_){}
+bt.disabled=false;if(d&&d.status==='success'){f.reset();xs.forEach(x=>ev('lista_espera',{interes:x}));s.textContent='Listo. Revisa tu correo para confirmar. Te escribimos cuando haya noticias.'}
+else if(d&&d.status==='quarantined'&&/^https:\/\/([a-z0-9-]+\.)*(kit|convertkit)\.com\//.test(d.url||''))location.href=d.url;
+else s.textContent='No se pudo guardar. Revisa tu correo y tu internet, y prueba otra vez.'})});
+
+// ENLACES PAGADOS. Hoy no hay ninguno. Cuando los haya: <a data-pagado="nombre" href="...">.
+// Se marcan solos con el aviso al lado y con rel="sponsored".
+document.querySelectorAll('a[data-pagado]').forEach(a=>{a.rel='sponsored nofollow noopener';a.after(' ',nodo('small','Publicidad: ganamos una comisión si abres una cuenta.','pagado'));a.addEventListener('click',()=>ev('clic_pagado',{nombre:a.dataset.pagado}))});
+const im=document.getElementById('imprimir');if(im)im.onclick=()=>{ev('imprimir_hoja');print()};
+
 const o=document.getElementById('org');
+if(o&&yaConfirmo){const s=document.getElementById('org-estado');s.textContent=CONF+'Recibimos tu solicitud.';addEventListener('load',()=>s.scrollIntoView({block:'center'}))}
 if(o)o.addEventListener('submit',async e=>{e.preventDefault();const s=document.getElementById('org-estado'),r=document.getElementById('org-listo');if(o.elements.apellido2.value)return;
 const cs=[...o.querySelectorAll('[data-n]')],txt='Hola, quiero información para mi organización.\n\n'+cs.filter(c=>c.value.trim()).map(c=>c.dataset.n+': '+c.value.trim()).join('\n');
-if(ORG_URL&&!muestra){const b=o.querySelector('button');b.disabled=true;s.textContent='Un momento…';const f=new FormData;cs.forEach(c=>f.append(c.name,c.value.trim()));
-try{const x=await fetch(ORG_URL,{method:'POST',headers:{Accept:'application/json'},body:f});if(!x.ok)throw 0;o.reset();ev('solicitar_informacion');s.textContent='Recibimos tu solicitud. Te escribimos cuando los talleres estén disponibles.';return}
+if(ORG_URL&&!muestra){const b=o.querySelector('button');b.disabled=true;s.textContent='Un momento…';const c={};cs.forEach(x=>{if(x.name!=='correo')c[x.name]=x.value.trim()});c.interes='organizaciones';
+try{const d=await mandar(ORG_URL,o.elements.correo.value.trim(),c);if(d.status!=='success')throw 0;o.reset();ev('solicitar_informacion');s.textContent='Recibimos tu solicitud. Revisa tu correo para confirmarla. Te escribimos cuando los talleres estén disponibles.';return}
 catch(_){s.textContent='No se pudo enviar. Puedes mandarla por mensaje:'}finally{b.disabled=false}}
 else s.textContent='Tu solicitud está escrita, pero todavía no se ha enviado. Cópiala y mándanosla por mensaje:';
 ev('solicitar_informacion');document.getElementById('org-texto').textContent=txt;r.hidden=false;r.scrollIntoView({block:'nearest'})});
