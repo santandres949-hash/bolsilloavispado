@@ -1,6 +1,7 @@
 // Traducciones de Bolsillo Avispado: en = inglés, pt = portugués, fr = francés
 window.BA_IDIOMAS={
  "en": {
+  "Recomendaciones": "Recommendations",
   "Ver guías y recursos": "See guides and resources (in Spanish)",
   "Quiero guías descargables": "I want downloadable guides",
   "Quiero información del curso": "I want information about the course",
@@ -651,6 +652,7 @@ window.BA_IDIOMAS={
   "Instala la app gratis en iPhone, Android o Windows.": "Install the free app on iPhone, Android or Windows."
  },
  "pt": {
+  "Recomendaciones": "Recomendações",
   "Ver guías y recursos": "Ver guias e recursos (em espanhol)",
   "Quiero guías descargables": "Quero guias para baixar",
   "Quiero información del curso": "Quero informações sobre o curso",
@@ -1301,6 +1303,7 @@ window.BA_IDIOMAS={
   "Instala la app gratis en iPhone, Android o Windows.": "Instale o app grátis no iPhone, Android ou Windows."
  },
  "fr": {
+  "Recomendaciones": "Recommandations",
   "Ver guías y recursos": "Voir les guides et ressources (en espagnol)",
   "Quiero guías descargables": "Je veux des guides à télécharger",
   "Quiero información del curso": "Je veux des informations sur le cours",

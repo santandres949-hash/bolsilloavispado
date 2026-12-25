@@ -1,6 +1,11 @@
 // Traducciones de las guías por tema. Clave: el texto en español.
 window.BA_GUIAS_IDIOMAS={
 "en": {
+"Congelar tu crédito es gratis y va primero.": "Freezing your credit is free and comes first.",
+"Si quieres monitoreo adicional, puedes comparar servicios comerciales de protección de identidad.": "If you want extra monitoring, you can compare commercial identity protection services.",
+"Tu plan de crédito y la guía de 90 días son gratis y van primero.": "Your credit plan and the 90-day guide are free and come first.",
+"Si quieres organizar tus pagos automáticamente, puedes comparar herramientas de presupuesto.": "If you want to organize your payments automatically, you can compare budgeting tools.",
+"Ver opciones comerciales": "See commercial options (in Spanish)",
 "Esta información es educativa. No es asesoría legal ni financiera. Disputa solamente información que sea incorrecta, incompleta o que no te pertenezca.": "This information is educational. It is not legal or financial advice. Only dispute information that is incorrect, incomplete or not yours.",
 "› Cómo saber si es estafa": "› How to tell if it’s a scam",
 "Casi todas las estafas se parecen: dicen que son alguien conocido, inventan un problema o un premio, te apuran y te dicen cómo pagar.": "Almost all scams look alike: they say they’re someone you know, invent a problem or a prize, rush you and tell you how to pay.",
@@ -382,6 +387,11 @@ window.BA_GUIAS_IDIOMAS={
 "Fuentes:": "Sources:"
 },
 "pt": {
+"Congelar tu crédito es gratis y va primero.": "Congelar seu crédito é grátis e vem primeiro.",
+"Si quieres monitoreo adicional, puedes comparar servicios comerciales de protección de identidad.": "Se quiser monitoramento adicional, você pode comparar serviços comerciais de proteção de identidade.",
+"Tu plan de crédito y la guía de 90 días son gratis y van primero.": "Seu plano de crédito e o guia de 90 dias são grátis e vêm primeiro.",
+"Si quieres organizar tus pagos automáticamente, puedes comparar herramientas de presupuesto.": "Se quiser organizar seus pagamentos automaticamente, você pode comparar ferramentas de orçamento.",
+"Ver opciones comerciales": "Ver opções comerciais (em espanhol)",
 "Esta información es educativa. No es asesoría legal ni financiera. Disputa solamente información que sea incorrecta, incompleta o que no te pertenezca.": "Esta informação é educativa. Não é assessoria jurídica nem financeira. Conteste somente informações incorretas, incompletas ou que não sejam suas.",
 "› Cómo saber si es estafa": "› Como saber se é golpe",
 "Casi todas las estafas se parecen: dicen que son alguien conocido, inventan un problema o un premio, te apuran y te dicen cómo pagar.": "Quase todos os golpes se parecem: dizem ser alguém conhecido, inventam um problema ou um prêmio, apressam você e dizem como pagar.",
@@ -763,6 +773,11 @@ window.BA_GUIAS_IDIOMAS={
 "Fuentes:": "Fontes:"
 },
 "fr": {
+"Congelar tu crédito es gratis y va primero.": "Geler votre crédit est gratuit et passe en premier.",
+"Si quieres monitoreo adicional, puedes comparar servicios comerciales de protección de identidad.": "Si vous voulez une surveillance supplémentaire, vous pouvez comparer des services commerciaux de protection de l’identité.",
+"Tu plan de crédito y la guía de 90 días son gratis y van primero.": "Votre plan de crédit et le guide de 90 jours sont gratuits et passent en premier.",
+"Si quieres organizar tus pagos automáticamente, puedes comparar herramientas de presupuesto.": "Si vous voulez organiser vos paiements automatiquement, vous pouvez comparer des outils de budget.",
+"Ver opciones comerciales": "Voir les options commerciales (en espagnol)",
 "Esta información es educativa. No es asesoría legal ni financiera. Disputa solamente información que sea incorrecta, incompleta o que no te pertenezca.": "Ces informations sont éducatives. Ce ne sont pas des conseils juridiques ni financiers. Contestez seulement les informations incorrectes, incomplètes ou qui ne vous concernent pas.",
 "› Cómo saber si es estafa": "› Comment savoir si c’est une arnaque",
 "Casi todas las estafas se parecen: dicen que son alguien conocido, inventan un problema o un premio, te apuran y te dicen cómo pagar.": "Presque toutes les arnaques se ressemblent : on prétend être quelqu’un de connu, on invente un problème ou un prix, on vous presse et on vous dit comment payer.",

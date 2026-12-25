@@ -1,6 +1,9 @@
 // Traducciones de Privacidad y de Lo que viene (lista de espera). Clave: el texto en español.
 window.BA_PAGINAS_IDIOMAS={
  "en": {
+  "Contamos cuántas veces se toca un enlace comercial, nunca quién lo tocó ni lo que escribió.": "We count how many times a commercial link is tapped, never who tapped it or what they typed.",
+  "Algunos enlaces de esta página pueden ser comerciales y van a estar marcados. Los proveedores externos tienen sus propias políticas, y no controlamos cómo manejan tus datos. Revisa sus términos y su política de privacidad antes de registrarte.": "Some links on this site may be commercial, and they will be labeled. Outside providers have their own policies, and we don’t control how they handle your data. Review their terms and privacy policy before you sign up.",
+  "Enlaces comerciales": "Commercial links",
   "Quiero recibir novedades": "I want to get news",
   "Quiero guías descargables": "I want downloadable guides",
   "Me interesan los talleres": "I’m interested in the workshops",
@@ -66,6 +69,9 @@ window.BA_PAGINAS_IDIOMAS={
   "#titulo-proximamente": "Coming soon: courses, workshops and guides | Bolsillo Avispado"
  },
  "pt": {
+  "Contamos cuántas veces se toca un enlace comercial, nunca quién lo tocó ni lo que escribió.": "Contamos quantas vezes um link comercial é tocado, nunca quem tocou nem o que escreveu.",
+  "Algunos enlaces de esta página pueden ser comerciales y van a estar marcados. Los proveedores externos tienen sus propias políticas, y no controlamos cómo manejan tus datos. Revisa sus términos y su política de privacidad antes de registrarte.": "Alguns links desta página podem ser comerciais e estarão identificados. Os fornecedores externos têm suas próprias políticas, e não controlamos como tratam seus dados. Leia os termos e a política de privacidade deles antes de se cadastrar.",
+  "Enlaces comerciales": "Links comerciais",
   "Quiero recibir novedades": "Quero receber novidades",
   "Quiero guías descargables": "Quero guias para baixar",
   "Me interesan los talleres": "Tenho interesse nas oficinas",
@@ -131,6 +137,9 @@ window.BA_PAGINAS_IDIOMAS={
   "#titulo-proximamente": "O que vem por aí: cursos, oficinas e guias | Bolsillo Avispado"
  },
  "fr": {
+  "Contamos cuántas veces se toca un enlace comercial, nunca quién lo tocó ni lo que escribió.": "Nous comptons combien de fois un lien commercial est touché, jamais qui l’a touché ni ce qui a été écrit.",
+  "Algunos enlaces de esta página pueden ser comerciales y van a estar marcados. Los proveedores externos tienen sus propias políticas, y no controlamos cómo manejan tus datos. Revisa sus términos y su política de privacidad antes de registrarte.": "Certains liens de ce site peuvent être commerciaux et seront signalés. Les fournisseurs externes ont leurs propres politiques, et nous ne contrôlons pas la façon dont ils traitent vos données. Lisez leurs conditions et leur politique de confidentialité avant de vous inscrire.",
+  "Enlaces comerciales": "Liens commerciaux",
   "Quiero recibir novedades": "Je veux recevoir les nouveautés",
   "Quiero guías descargables": "Je veux des guides à télécharger",
   "Me interesan los talleres": "Les ateliers m’intéressent",

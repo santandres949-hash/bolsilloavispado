@@ -251,3 +251,4 @@ footer .enl{display:flex;flex-wrap:wrap;gap:4px 18px}footer .enl a{min-height:44
 .promo{background:linear-gradient(120deg,#2a1c50,#3a1d86);border:1px solid #a77bff80;border-radius:28px;padding:clamp(24px,4vw,44px);display:grid;gap:14px;justify-items:start}.promo p{max-width:640px;font-size:19px}.ques{font-weight:600}
 
 .recursos .hoja p.chip{margin:0;color:inherit}.recursos .hoja.ok{border-color:var(--verde)}.recursos .btn{justify-self:start}#consejos .ops{margin:0}
+.recs:not(.tres)>.ojo2{margin:0}.rec h4{margin:0 0 6px;font-size:17px}.rec .btn{justify-self:start}.aviso-af{border:1px solid #ffd257;border-radius:12px;padding:10px 14px}.aviso-af .pagado{display:inline}.rel-com .hoja{margin-top:26px}.rel-com .btn{justify-self:start}.rel-com:empty{display:none}
