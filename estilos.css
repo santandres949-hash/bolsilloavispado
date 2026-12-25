@@ -212,3 +212,18 @@ footer .enl{display:flex;flex-wrap:wrap;gap:4px 18px}footer .enl a{min-height:44
 .tres .hoja h3{font-size:22px}.tres .hoja a{align-self:end}
 .pagado{color:#ffd257;font-weight:700}
 @media print{header,footer,.fija,.noimp,.migas,#idiomas{display:none!important}body{background:#fff!important;color:#000!important;padding:0!important;font-size:15px}.band{padding:10px 0!important;background:#fff!important}.imp,.imp *{color:#000!important;background:#fff!important;border-color:#000!important;box-shadow:none!important}.imp .pn{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.imp .pn li::before{color:#000!important}h1{font-size:30px!important}}
+
+/* ===== Mi plan para mejorar el crédito ===== */
+#preguntas-plan{max-width:760px;margin-top:22px}#preguntas-plan[hidden],#guardado[hidden]{display:none!important}
+.prog{display:grid;gap:8px;font-weight:700}
+.opc{border:0;margin:22px 0 0;padding:0;display:grid;gap:10px}.opc legend{font:800 clamp(24px,3.4vw,32px)/1.2 Sora,system-ui,sans-serif;padding:0 0 14px}.opc legend:focus{outline:none}
+.opc label{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:center;min-height:58px;padding:10px 18px;border:2px solid #a77bff80;border-radius:16px;background:#160c2e;font-weight:600;cursor:pointer}
+.opc label:hover{border-color:var(--verde)}.opc label:has(:checked){border-color:var(--verde);background:#2a1c50}.opc label:has(:focus-visible){outline:3px solid var(--verde);outline-offset:3px}
+.opc input{width:22px;height:22px;margin:0;accent-color:var(--verde)}
+#falta{color:#ffb3bd;font-weight:700;min-height:1.5em;margin:12px 0 6px}
+#preguntas-plan button:disabled{opacity:.45;cursor:default}
+.plan{display:grid;gap:22px}.plan h3{font-size:24px}.plan ol,.plan .hoja ul{margin:0;padding-left:24px;display:grid;gap:10px}
+.prio{border-left:6px solid var(--verde);padding:4px 0 4px 22px;display:grid;gap:10px;max-width:76ch}.prio h3{font-size:18px;color:var(--verde)}.prio b{font:800 clamp(24px,3.2vw,34px)/1.2 Sora,system-ui,sans-serif}
+.plan .temas a{display:grid;gap:4px;align-content:start}.plan .temas span{font-weight:400;color:var(--soft)}
+#p-estado:empty{display:none}#p-h:focus{outline:none}
+@media print{.plan .temas a{padding:4px 0;border:0}.plan .temas{grid-template-columns:repeat(2,minmax(0,1fr))}.plan .temas a::after{content:attr(data-url);font-weight:400;font-size:12px}.plan .hoja{padding:6px 0;border:0}.plan{gap:9px}.plan ol,.plan .hoja ul{gap:4px}.plan .temas{gap:4px 20px}.plan .si{gap:8px}.plan h3{font-size:18px}.prio b{font-size:20px}#resultado{padding:0!important}.prio{border-left:3px solid #000!important}}

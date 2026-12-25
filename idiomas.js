@@ -595,7 +595,12 @@ window.BA_IDIOMAS={
   "Ver la hoja gratis": "See the free sheet (in Spanish)",
   "Cómo ganamos": "How we make money",
   "Patrocinios": "Sponsorships",
-  "Lee nuestras reglas": "Read our rules (in Spanish)"
+  "Lee nuestras reglas": "Read our rules (in Spanish)",
+  "Mi plan": "My plan",
+  "Mi plan de crédito": "My credit plan",
+  "Seis preguntas y tus pasos": "Six questions and your steps (in Spanish)",
+  "¿No sabes por dónde empezar? Contesta seis preguntas y te armamos un plan.": "Not sure where to start? Answer six questions and get a plan (in Spanish).",
+  "Crear mi plan gratis": "Create my free plan"
  },
  "pt": {
   "Saltar al contenido": "Ir para o conteúdo",
@@ -1192,7 +1197,12 @@ window.BA_IDIOMAS={
   "Ver la hoja gratis": "Ver a folha grátis (em espanhol)",
   "Cómo ganamos": "Como ganhamos",
   "Patrocinios": "Patrocínios",
-  "Lee nuestras reglas": "Leia nossas regras (em espanhol)"
+  "Lee nuestras reglas": "Leia nossas regras (em espanhol)",
+  "Mi plan": "Meu plano",
+  "Mi plan de crédito": "Meu plano de crédito",
+  "Seis preguntas y tus pasos": "Seis perguntas e seus passos (em espanhol)",
+  "¿No sabes por dónde empezar? Contesta seis preguntas y te armamos un plan.": "Não sabe por onde começar? Responda seis perguntas e receba um plano (em espanhol).",
+  "Crear mi plan gratis": "Criar meu plano grátis"
  },
  "fr": {
   "Saltar al contenido": "Aller au contenu",
@@ -1789,6 +1799,11 @@ window.BA_IDIOMAS={
   "Ver la hoja gratis": "Voir la fiche gratuite (en espagnol)",
   "Cómo ganamos": "Comment nous gagnons",
   "Patrocinios": "Parrainages",
-  "Lee nuestras reglas": "Lire nos règles (en espagnol)"
+  "Lee nuestras reglas": "Lire nos règles (en espagnol)",
+  "Mi plan": "Mon plan",
+  "Mi plan de crédito": "Mon plan de crédit",
+  "Seis preguntas y tus pasos": "Six questions et vos étapes (en espagnol)",
+  "¿No sabes por dónde empezar? Contesta seis preguntas y te armamos un plan.": "Vous ne savez pas par où commencer ? Répondez à six questions et recevez un plan (en espagnol).",
+  "Crear mi plan gratis": "Créer mon plan gratuit"
  }
 };

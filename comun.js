@@ -36,7 +36,7 @@ const datos=new FormData;datos.append('email_address',f.elements.email_address.v
 try{const x=await fetch(KIT,{method:'POST',headers:{Accept:'application/json'},body:datos});d=await x.json()}
 catch(_){bt.disabled=false;dice('No se pudo conectar. Revisa tu internet y prueba otra vez.');return}
 bt.disabled=false;
-if(d.status==='success'){f.reset();ev('suscribirse',{lugar:aqui+(f.id?'-'+f.id:'')});dice('Listo. Revisa tu correo para confirmar la suscripción. Si no lo ves, mira en correo no deseado.')}
+if(d.status==='success'){f.reset();ev('suscribirse',{lugar:aqui+(f.id?'-'+f.id:'')});if(f.dataset.ev)ev(f.dataset.ev);dice('Listo. Revisa tu correo para confirmar la suscripción. Si no lo ves, mira en correo no deseado.')}
 else if(d.status==='quarantined'&&/^https:\/\/([a-z0-9-]+\.)*(kit|convertkit)\.com\//.test(d.url||''))location.href=d.url;
 else dice('No se pudo guardar. Revisa que el correo esté bien escrito y prueba otra vez.')})});
 
@@ -53,7 +53,7 @@ if(yaConfirmo&&lista){s.textContent=CONF+'Te escribimos cuando haya noticias.';a
 f.addEventListener('submit',async e=>{e.preventDefault();if(f.elements.apellido2.value||bt.disabled)return;
 const xs=f.dataset.interes?[f.dataset.interes]:[...f.querySelectorAll('[name=interes]:checked')].map(c=>c.value);
 if(!xs.length){s.textContent='Marca por lo menos una opción.';return}
-if(!ESPERA_URL){s.textContent='Esto es una vista previa: el formulario todavía no guarda correos.';return}
+if(!ESPERA_URL||muestra){s.textContent='Esto es una vista previa: el formulario todavía no guarda correos.';return}
 bt.disabled=true;s.textContent='Un momento…';let d;try{d=await mandar(ESPERA_URL,f.elements.email_address.value.trim(),{interes:xs.join(', ')})}catch(_){}
 bt.disabled=false;if(d&&d.status==='success'){f.reset();xs.forEach(x=>ev('lista_espera',{interes:x}));s.textContent='Listo. Revisa tu correo para confirmar. Te escribimos cuando haya noticias.'}
 else if(d&&d.status==='quarantined'&&/^https:\/\/([a-z0-9-]+\.)*(kit|convertkit)\.com\//.test(d.url||''))location.href=d.url;
@@ -65,6 +65,7 @@ document.querySelectorAll('a[data-pagado]').forEach(a=>{a.rel='sponsored nofollo
 const im=document.getElementById('imprimir');if(im)im.onclick=()=>{ev('imprimir_hoja');print()};
 
 const o=document.getElementById('org');
+if(o&&ORG_URL&&!muestra)o.querySelector('button').textContent='Enviar mi solicitud';
 if(o&&yaConfirmo){const s=document.getElementById('org-estado');s.textContent=CONF+'Recibimos tu solicitud.';addEventListener('load',()=>s.scrollIntoView({block:'center'}))}
 if(o)o.addEventListener('submit',async e=>{e.preventDefault();const s=document.getElementById('org-estado'),r=document.getElementById('org-listo');if(o.elements.apellido2.value)return;
 const cs=[...o.querySelectorAll('[data-n]')],txt='Hola, quiero información para mi organización.\n\n'+cs.filter(c=>c.value.trim()).map(c=>c.dataset.n+': '+c.value.trim()).join('\n');
