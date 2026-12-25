@@ -16,7 +16,7 @@ guia:['Guía de 90 días','./#guia','12 pasos que puedes ir marcando.','Empezar 
 lec5:['Academia: baja tus tarjetas','./#leccion-5','Lección 5: cuánto usas de tu límite.','Ir a la Academia'],
 lec4:['Academia: paga siempre a tiempo','./#leccion-4','Lección 4: qué hacer para no atrasarte.','Ir a la Academia'],
 acreedor:['Qué decirle a la compañía','./#caso-5','Pasos si no te alcanza para pagar.','Ver qué decir'],
-cobrador:['Qué hacer si llama un cobrador','./#caso-2','Tus pasos y tus derechos, con enlaces del CFPB.','Ver qué hacer con el cobrador'],
+cobrador:['Qué hacer si llama un cobrador','./#caso-2','Tus pasos y tus derechos, con enlaces oficiales.','Ver qué hacer con el cobrador'],
 dudas:['Respuestas rápidas','./#asistente','Dudas comunes, contestadas.','Ver respuestas'],
 fuentes:['Fuentes oficiales','fuentes.html','Los sitios del gobierno que usamos.','Ver las fuentes'],
 academia:['Academia','./#academia','Siete lecciones cortas, en orden.','Ir a la Academia'],
