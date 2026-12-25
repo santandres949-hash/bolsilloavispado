@@ -12,6 +12,12 @@ if(a.dataset.ev){ev(a.dataset.ev);return}
 const h=a.getAttribute('href');if(/#revisar$/.test(h))ev('click_revisar_mensaje');else if(/#guia$/.test(h))ev('iniciar_guia_90_dias');
 else for(const [r,n] of REDES)if(r.test(a.hostname))ev(n)});
 
+// FECHA DE REVISIÓN. Un solo lugar para todas las guías. Se cambia SOLO cuando de verdad se revisó el contenido
+// contra sus fuentes: Google pide no poner fechas nuevas si el contenido no cambió. La escribe en el idioma de la página.
+const REVISADO='2026-12-24';
+const fechas=()=>{const l=document.documentElement.lang,f=new Date(REVISADO+'T12:00:00').toLocaleDateString({es:'es-US',en:'en-US',pt:'pt-BR',fr:'fr-FR'}[l]||'es-US',{day:'numeric',month:'long',year:'numeric'}),x=({en:'Reviewed ',pt:'Revisado em ',fr:'Vérifié le '}[l]||'Revisado el ')+f;document.querySelectorAll('.rev').forEach(n=>{if(n.textContent!==x)n.textContent=x})};
+fechas();new MutationObserver(fechas).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+
 // COMPARTIR. Cada <div class="comparte" data-t="texto" data-u="dirección"> recibe sus tres botones.
 // Solo se comparte ese texto fijo y ese enlace, nunca un mensaje pegado por la persona.
 const nodo=(t,x,c)=>{const n=document.createElement(t);if(x)n.textContent=x;if(c)n.className=c;return n};

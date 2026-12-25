@@ -137,16 +137,20 @@ $('p-titulo').textContent=p.t;$('p-texto').textContent=p.x;$('p-nota').textConte
 lista('p-primero',p.primero);lista('p-despues',p.despues);lista('p-evita',p.e);
 $('p-tools').replaceChildren(...p.h.map(k=>{const a=enlace(k,'','');a.dataset.url=new URL(H[k][1],D).href.replace(/^https:\/\/(www\.)?/,'');a.replaceChildren(nodo('b',H[k][0]),nodo('span',H[k][2]));return a}));
 $('p-boton').replaceChildren(enlace(p.b,'btn',H[p.b][3]));
-$('p-estado').textContent='';$('p-guardar').textContent=lee(loc,'ba-plan')?'Actualizar mi plan guardado':'Guardar mi plan aquí';$('p-borrar').hidden=!lee(loc,'ba-plan');
+$('p-estado').textContent='';$('confirma').hidden=true;$('p-guardar').textContent=lee(loc,'ba-plan')?'Actualizar mi plan guardado':'Guardar mi plan en este dispositivo';$('p-borrar').hidden=!lee(loc,'ba-plan');
 quiz.hidden=true;res.hidden=false;avisa();if(foco){res.scrollIntoView();$('p-h').focus({preventScroll:true})}}
 const tr=x=>window.BAtr?BAtr(x):x;
 const texto=p=>[tr('MI PLAN PARA MEJORAR EL CRÉDITO'),'',tr('Mi prioridad:')+' '+tr(p.t),tr(p.x),...(p.nota?[tr(p.nota)]:[]),'',tr('Haz esto primero:'),...p.primero.map((x,j)=>(j+1)+'. '+tr(x)),'',tr('Después haz esto:'),...p.despues.map((x,j)=>(j+1)+'. '+tr(x)),'',tr('Herramientas:'),...p.h.map(k=>'- '+tr(H[k][0])+': '+new URL(document.documentElement.lang!=='es'&&k==='robo'?'https://www.identitytheft.gov':H[k][1],D).href),'',tr('Evita estos errores:'),...p.e.map(x=>'- '+tr(x)),'',tr('Información educativa, no es asesoría legal ni financiera. No garantiza un aumento del puntaje.'),tr('Hecho en')+' '+D+'mi-plan-de-credito.html'].join('\n');
 $('p-copiar').onclick=async()=>{const ok=await BAcopia(texto(actual));if(ok)ev('copiar_plan_credito');$('p-estado').textContent=ok?'Plan copiado. Pégalo en tus notas o en un mensaje.':'No se pudo copiar. Usa el botón de imprimir.'};
 $('p-imprimir').onclick=()=>print();
-$('p-guardar').onclick=()=>{const ok=pon(loc,'ba-plan',r);$('p-estado').textContent=ok?'Guardado en este navegador. Vuelve a esta página para verlo.':'Tu navegador no dejó guardarlo. Cópialo o imprímelo.';if(ok){$('p-borrar').hidden=false;$('guardado').hidden=true}};
-$('p-borrar').onclick=()=>{pon(loc,'ba-plan',null);$('p-borrar').hidden=true;$('p-guardar').textContent='Guardar mi plan aquí';$('p-estado').textContent='Plan borrado de este navegador.'};
+$('p-guardar').onclick=()=>{const ok=pon(loc,'ba-plan',r);$('p-estado').textContent=ok?'Plan guardado. Vuelve a esta página en este dispositivo para verlo.':'Tu navegador no dejó guardarlo. Cópialo o imprímelo.';if(ok){$('p-borrar').hidden=false;$('guardado').hidden=true}};
+// Confirmación dentro de la página, sin ventanas emergentes. Sirve para los dos botones de borrar.
+const confirma=(tras,hecho)=>{const c=$('confirma');tras.after(c);c.hidden=false;$('confirma-no').focus();
+$('confirma-no').onclick=()=>{c.hidden=true;tras.querySelector('.borra').focus()};
+$('confirma-si').onclick=()=>{pon(loc,'ba-plan',null);c.hidden=true;$('guardado').hidden=true;$('p-borrar').hidden=true;$('p-guardar').textContent='Guardar mi plan en este dispositivo';hecho()}};
+$('p-borrar').onclick=()=>confirma($('p-acciones'),()=>{$('p-estado').textContent='Tu plan guardado se borró de este dispositivo.';$('p-guardar').focus()});
 $('ver-guardado').onclick=()=>{r=lee(loc,'ba-plan');pon(ses,'ba-plan',r);muestra(true)};
-$('borrar-guardado').onclick=()=>{pon(loc,'ba-plan',null);$('guardado').hidden=true;caja.querySelector('legend').focus()};
+$('borrar-guardado').onclick=()=>confirma($('guardado-acc'),()=>caja.querySelector('legend').focus());
 // Lo usa plan-voz.js
 window.BAplan={ve:()=>res.hidden?{i,clave:PREG[i][0],q:PREG[i][1],o:PREG[i][2]}:{plan:actual},
 responde:v=>{const n=caja.querySelector('input[value="'+v+'"]');if(!n)return;n.click();f.requestSubmit()},atras:()=>$('atras').click(),reinicia};

@@ -602,7 +602,9 @@ window.BA_IDIOMAS={
   "¿No sabes por dónde empezar? Contesta seis preguntas y te armamos un plan.": "Not sure where to start? Answer six questions and get a plan.",
   "Crear mi plan gratis": "Create my free plan",
   "CEO de Bolsillo Avispado": "CEO of Bolsillo Avispado",
-  "Foto de Andres Santos": "Photo of Andres Santos"
+  "Foto de Andres Santos": "Photo of Andres Santos",
+  "Crear mi plan de crédito gratis": "Create my free credit plan",
+  "Cómo arreglar y mejorar tu crédito": "How to fix and improve your credit"
  },
  "pt": {
   "Saltar al contenido": "Ir para o conteúdo",
@@ -1206,7 +1208,9 @@ window.BA_IDIOMAS={
   "¿No sabes por dónde empezar? Contesta seis preguntas y te armamos un plan.": "Não sabe por onde começar? Responda seis perguntas e receba um plano.",
   "Crear mi plan gratis": "Criar meu plano grátis",
   "CEO de Bolsillo Avispado": "CEO do Bolsillo Avispado",
-  "Foto de Andres Santos": "Foto de Andres Santos"
+  "Foto de Andres Santos": "Foto de Andres Santos",
+  "Crear mi plan de crédito gratis": "Criar meu plano de crédito grátis",
+  "Cómo arreglar y mejorar tu crédito": "Como arrumar e melhorar seu crédito"
  },
  "fr": {
   "Saltar al contenido": "Aller au contenu",
@@ -1810,6 +1814,8 @@ window.BA_IDIOMAS={
   "¿No sabes por dónde empezar? Contesta seis preguntas y te armamos un plan.": "Vous ne savez pas par où commencer ? Répondez à six questions et recevez un plan.",
   "Crear mi plan gratis": "Créer mon plan gratuit",
   "CEO de Bolsillo Avispado": "PDG de Bolsillo Avispado",
-  "Foto de Andres Santos": "Photo d’Andres Santos"
+  "Foto de Andres Santos": "Photo d’Andres Santos",
+  "Crear mi plan de crédito gratis": "Créer mon plan de crédit gratuit",
+  "Cómo arreglar y mejorar tu crédito": "Comment réparer et améliorer votre crédit"
  }
 };
